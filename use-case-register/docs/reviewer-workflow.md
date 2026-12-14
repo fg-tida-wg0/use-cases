@@ -20,7 +20,8 @@ Set with `review_use_case.py --issue N --status <status>`.
 
 For each use case in the queue (`review_use_case.py --list-unreviewed`):
 
-1. Is it valid and relevant to FG-TIDA's scope?
+1. Is it valid and relevant to FG-TIDA's scope? (see "Checking scope and
+   relevance" below)
 2. Which theme or working group does it support?
    `--add-theme "Delegation"` / `--add-wg wg1-ra-aai`
 3. What standards gap does it reveal, if any?
@@ -32,6 +33,55 @@ For each use case in the queue (`review_use_case.py --list-unreviewed`):
 
 Don't feel obliged to fill in every field — map what's clear, leave the rest
 for a later pass or another reviewer.
+
+## Checking scope and relevance
+
+Intake stays fully open — every submission is accepted, and nobody is turned
+away before a reviewer looks at it. Scope is checked at review, not at the
+door, and it's checked **per claim inside a submission, not per whole use
+case** — a single submission can mix an in-scope claim with an out-of-scope
+one. (Use case #72 is the worked example: its mandate-verification claim —
+does this agent hold an authorized mandate for this use — is in scope; its
+rights-compliance claim — did the use respect declared licensing terms — is
+not, even though both sit in the same issue.)
+
+Apply these in order:
+
+1. **Structural-mechanism test (primary).** Does the claim's core mechanism
+   involve establishing *who* is acting, *whether* they're authorized, or
+   *whether* a claim about them can be independently checked? Look for an
+   Attester/Verifier/Relying-Party shape, or a grantor/grantee/scope/validity
+   delegation shape, sitting at the center of the claim — not incidental to
+   it.
+   - Present and central → in scope, continue to step 2 above.
+   - Absent → go to the mechanism-gap test before concluding anything.
+
+2. **Mechanism-gap test (corroboration).** Can you actually name an existing
+   mechanism — not infer one from a citation list — that already fully
+   covers the non-agent version of this problem? If yes, that corroborates
+   "out of scope." If you can't point to one, don't reject on the structural
+   test alone; flag it for a second reviewer instead.
+
+3. **Substitution test (tiebreaker only).** Only if the two above disagree or
+   neither gives a confident read: would the problem survive, unchanged, if
+   the AI agent were replaced by a human or an ordinary system acting under
+   the same authority? This is the weakest of the three — it depends on
+   imagining a counterfactual, which different reviewers can read
+   differently — so use it sparingly and don't rely on it alone.
+
+**Before marking anything out of scope**, get a second reviewer's
+independent read, or give the submitter a chance to respond — none of the
+three tests above is reliable enough on its own to close a claim out
+unilaterally. Record the reasoning either way (`--add-standards-gap`, or a
+comment on the issue) so a rejected claim gets a specific, written answer
+instead of silence.
+
+Taxonomy/theme fit (step 2 in "What to check, in order") is a useful
+secondary signal but never a standalone reason to accept — a submission can
+be worded to fit an existing theme label without the underlying claim
+actually belonging there. It's only reliable as a *reject* signal: a claim
+that doesn't fit any existing theme or taxonomy term without stretching is
+worth a second look, not an automatic pass.
 
 ## Commands
 
