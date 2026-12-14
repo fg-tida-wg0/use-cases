@@ -320,6 +320,9 @@ def build_html(conn):
 
     repo = os.environ.get("GITHUB_REPO", "fg-tida-wg0/use-cases")
     new_issue_url = f"https://github.com/{repo}/issues/new/choose"
+    docs_base = f"https://github.com/{repo}/blob/main/use-case-register/docs"
+    reviewer_workflow_url = f"{docs_base}/reviewer-workflow.md"
+    getting_started_url = f"{docs_base}/getting-started-for-reviewers.md"
 
     return f"""<!doctype html>
 <html lang="en">
@@ -339,7 +342,7 @@ Submit a use case via <a href="{esc(new_issue_url)}">GitHub Issues</a>.</p>
 <section>
 <h2>How a submission gets reviewed</h2>
 <p class="subtitle">Intake stays open to everyone. Scope is judged per claim, not per whole submission --
-full criteria in <a href="reviewer-workflow.md">the reviewer workflow</a>.</p>
+full criteria in <a href="{esc(reviewer_workflow_url)}">the reviewer workflow</a>.</p>
 {render_pipeline()}
 </section>
 
@@ -351,20 +354,24 @@ full criteria in <a href="reviewer-workflow.md">the reviewer workflow</a>.</p>
 </section>
 
 <section>
-<h2>Awaiting a second reviewer</h2>
+<h2>For reviewers</h2>
+<p class="subtitle">New to reviewing? Start with
+<a href="{esc(getting_started_url)}">Getting Started as a Reviewer</a> --
+plain-language steps and the exact commands. Full technical criteria is in
+<a href="{esc(reviewer_workflow_url)}">reviewer-workflow.md</a>.</p>
+
+<h3>Awaiting a second reviewer -- the actual queue to pick up</h3>
 <p class="subtitle">A claim can't close as out of scope / not yet actionable until a second, independent reviewer has weighed in.</p>
 {render_flagged(conn)}
+
+<h3>Unreviewed ({len(unreviewed)})</h3>
+{render_use_case_table(unreviewed)}
 </section>
 
 <section>
 <h2>All use cases</h2>
 <p class="subtitle">Sorted by issue number -- doubt-based sorting arrives with the automatic classifier.</p>
 {render_full_table(all_use_cases, scope_rollups)}
-</section>
-
-<section>
-<h2>Unreviewed</h2>
-{render_use_case_table(unreviewed)}
 </section>
 
 <section>
