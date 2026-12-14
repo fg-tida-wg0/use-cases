@@ -17,6 +17,10 @@ working_groups:
     name: Identity, Behaviour and Enforcement for AI Agents
     github_label: wg2-ibea
     github_contact: cgorlla  # confirmed WG2 co-chair
+  - slug: wg3-discovery
+    name: Discovery
+    github_label: wg3-discovery
+    github_contact:  # chair not yet confirmed on GitHub
 
 # Themes as enumerated in the use-case issue template's "Theme relevance"
 # section (.github/ISSUE_TEMPLATE/fg-tida-use-case-proposal.md). Seeded

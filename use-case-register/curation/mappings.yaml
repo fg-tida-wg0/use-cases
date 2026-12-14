@@ -1,24 +1,153 @@
-'21':
+'10':
+  claims:
+    capability provenance tracing:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: capability provenance tracing
+      claim_summary: Whether a capability was granted, acquired, or recruited, and
+        by whom
+      reviewed_at: '2026-12-14 14:30:21'
+      reviewer: claude
+      reviewer_reasoning: Authority-provenance tracing is still a delegation-shaped
+        claim even inverted
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
   priority: null
   related_use_cases: []
-  review_notes: 'Primary: WG2 (its own stated primary theme, Runtime Enforcement,
-    matches WG2''s action-time-verdict remit directly -- see its own theme-relevance
-    table). Secondary: WG1 (Continuous Trust and Attestation marked relevant though
-    not primary). Still an actively developing community contribution (64 comments
-    as of 15 Nov, including real executable test code from a second contributor) --
-    not yet independently validated per the submitter''s own closing comment. Recommended
-    as a live discussion item with WG2, not a closed/settled mapping.'
+  review_notes: null
   review_status: mapped
-  reviewed_at: '2026-11-16 18:38:17'
-  reviewer: Trisha Chakraborty
+  reviewed_at: '2026-12-14 14:30:21'
+  reviewer: claude
   standards_gaps: []
-  summary: Agentic workflows can pass every individual local check while the composed
-    decision is no longer supported at the moment of acting; tests whether reinforced
-    controls survive composition and change. Routed to WG2 for detailed discussion
-    given its action-time-verdict framing.
+  summary: Multi-agent system where capability arrives with no traceable act of conferral
+  taxonomy_terms: []
+  themes:
+  - Delegation
+  working_group_roles:
+    wg1-cdra: primary
+  working_groups:
+  - wg1-cdra
+'13':
+  claims:
+    hallucinated policy enforcement boundary:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: hallucinated policy enforcement boundary
+      claim_summary: Whether a runtime boundary must validate agent-generated intent
+        before an irreversible action
+      reviewed_at: '2026-12-14 15:31:14'
+      reviewer: claude
+      reviewer_reasoning: A deterministic system can't hallucinate a policy -- this
+        failure mode is agent-specific, and the mechanism (an evaluating engine producing
+        a verdict before execution) matches WG2's chartered Enforcement pillar directly
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: wg-fit
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: mapped
+  reviewed_at: '2026-12-14 15:31:14'
+  reviewer: claude
+  standards_gaps: []
+  summary: Deterministic enforcement boundary catches a hallucinated, unauthorized
+    refund policy before irreversible execution
   taxonomy_terms: []
   themes:
   - Runtime Enforcement (Control Plane)
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'17':
+  claims:
+    multi-obligation verdict at send time:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: multi-obligation verdict at send time
+      claim_summary: Whether conflicting compliance obligations on agent-drafted text
+        need a real-time enforcement verdict
+      reviewed_at: '2026-12-14 15:31:16'
+      reviewer: claude
+      reviewer_reasoning: 'Genuinely uncertain call, flagged explicitly: the underlying
+        obligation-conflict problem isn''t agent-specific (a human drafter hits it
+        too), but the submission''s own mechanism (an engine evaluating each output,
+        producing a verdict and a record of which rules applied) matches WG2''s Enforcement
+        pillar closely. Recommend an independent second read despite ''in'' not strictly
+        requiring one.'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: wg-fit
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-14 15:31:16'
+  reviewer: claude
+  standards_gaps: []
+  summary: AI-drafted client communications satisfy one regulatory obligation while
+    violating another, with no verdict produced at the moment of sending
+  taxonomy_terms: []
+  themes:
+  - Runtime Enforcement (Control Plane)
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'21':
+  claims:
+    cross-turn mandate drift:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-turn mandate drift
+      claim_summary: Whether authority still holds at the moment of each action across
+        a continuous multi-turn session
+      reviewed_at: '2026-12-14 15:31:19'
+      reviewer: claude
+      reviewer_reasoning: Central authority/delegation question; survives the substitution
+        test once the autonomy-specific framing (no architectural requirement to re-evaluate
+        the whole session, unlike a human who naturally carries context) is applied
+        correctly
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: mapped
+  reviewed_at: '2026-12-14 15:31:19'
+  reviewer: claude
+  standards_gaps: []
+  summary: Individually-passing controls compose into a session-level mandate-drift
+    failure across turns
+  taxonomy_terms: []
+  themes:
+  - Delegation
   working_group_roles:
     wg1-cdra: secondary
     wg2-ibea: primary
@@ -42,6 +171,173 @@
   taxonomy_terms: []
   themes:
   - Continuous Trust and Attestation
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'6':
+  claims:
+    grant scope at changed purpose:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: grant scope at changed purpose
+      claim_summary: Whether grant G1's purpose limitation covers the new workflow
+        context
+      reviewed_at: '2026-12-14 14:30:13'
+      reviewer: claude
+      reviewer_reasoning: Grantor/grantee/scope/validity shape, central to the claim
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: mapped
+  reviewed_at: '2026-12-14 14:30:13'
+  reviewer: claude
+  standards_gaps: []
+  summary: Does an existing grant's scope cover a new workflow purpose for the same
+    action
+  taxonomy_terms: []
+  themes:
+  - Delegation
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'7':
+  claims:
+    action-time state continuity:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: action-time state continuity
+      claim_summary: Whether a continuity claim about an agent's state/identity across
+        executions is supported
+      reviewed_at: '2026-12-14 14:30:16'
+      reviewer: claude
+      reviewer_reasoning: Attester/Verifier shape -- continuity claims needing independent
+        support
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: mapped
+  reviewed_at: '2026-12-14 14:30:16'
+  reviewer: claude
+  standards_gaps: []
+  summary: Reviewable identity and action-time state evidence across changing executions
+  taxonomy_terms: []
+  themes:
+  - Dynamic Identity
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'72':
+  claims:
+    licensing-compliance check (T-UC1/T-UC3):
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: licensing-compliance check (T-UC1/T-UC3)
+      claim_summary: Did the agent's use of the text respect declared rights terms
+      reviewed_at: '2026-12-14 15:31:31'
+      reviewer: claude
+      reviewer_reasoning: No identity/authority relationship at the center -- a compliance-checking
+        mechanism. robots.txt/TDM reservation protocols already cover the non-agent
+        version.
+      reviewer_verdict: out
+      second_reviewed_at: '2026-12-14 15:31:32'
+      second_reviewer: trisha
+      second_reviewer_reasoning: Confirmed across extended discussion as the canonical
+        worked example of a force-fit submission -- agreed out of scope
+      second_reviewer_verdict: out
+      settled_by_test: mechanism-gap
+    mandate check (T-UC2):
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: mandate check (T-UC2)
+      claim_summary: Does this agent hold an authorized mandate for this specific
+        use
+      reviewed_at: '2026-12-14 15:31:31'
+      reviewer: claude
+      reviewer_reasoning: Grantor/grantee/scope delegation shape, central to the claim
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-14 15:31:31'
+  reviewer: claude
+  standards_gaps: []
+  summary: AI crawler accessing published text under machine-readable rights terms
+    -- a mandate question and a licensing-compliance question bundled in one submission
+  taxonomy_terms: []
+  themes:
+  - Dynamic Identity
+  working_group_roles:
+    wg2-ibea: secondary
+  working_groups:
+  - wg2-ibea
+'9':
+  claims:
+    authority traceability to principal:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: authority traceability to principal
+      claim_summary: Whether a grant from account holder to agent is traceable, revocable,
+        and bounded
+      reviewed_at: '2026-12-14 14:30:18'
+      reviewer: claude
+      reviewer_reasoning: Textbook grantor/grantee/attestor shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: mapped
+  reviewed_at: '2026-12-14 14:30:18'
+  reviewer: claude
+  standards_gaps: []
+  summary: Payment rail defers agentic deployment until authority traces to a principal
+  taxonomy_terms: []
+  themes:
+  - Delegation
   working_group_roles:
     wg1-cdra: primary
     wg2-ibea: secondary

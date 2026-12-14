@@ -22,6 +22,17 @@ LINK_FIELDS = [
     "standards_gaps", "related_use_cases",
 ]
 
+SCOPE_VERDICTS = {"in", "out", "not_yet_actionable"}
+SCOPE_TESTS = {"structural-mechanism", "wg-fit", "mechanism-gap", "substitution"}
+
+CLAIM_FIELDS = [
+    "claim_label", "claim_summary",
+    "reviewer_verdict", "reviewer_reasoning", "reviewer", "reviewed_at",
+    "second_reviewer_verdict", "second_reviewer_reasoning", "second_reviewer", "second_reviewed_at",
+    "auto_verdict", "auto_confidence", "auto_rationale", "auto_matched_wg", "auto_classified_at",
+    "settled_by_test",
+]
+
 
 def load_mappings():
     if not MAPPINGS_PATH.exists():
@@ -161,6 +172,100 @@ def apply_related_link(conn, use_case_id, other_issue_number):
     return True
 
 
+def get_or_create_claim(conn, use_case_id, claim_label):
+    row = conn.execute(
+        "SELECT id FROM use_case_claims WHERE use_case_id = ? AND claim_label = ?",
+        (use_case_id, claim_label),
+    ).fetchone()
+    if row:
+        return row[0]
+    cur = conn.execute(
+        "INSERT INTO use_case_claims (use_case_id, claim_label) VALUES (?, ?)",
+        (use_case_id, claim_label),
+    )
+    return cur.lastrowid
+
+
+def apply_claim_update(conn, use_case_id, claim_label, fields):
+    """fields: a dict of column -> value, only CLAIM_FIELDS keys with a
+    non-None value are written (same partial-update convention as
+    apply_entry). Returns the claim's row id."""
+    claim_id = get_or_create_claim(conn, use_case_id, claim_label)
+    updates, params = [], []
+    for field in CLAIM_FIELDS:
+        value = fields.get(field)
+        if value is not None:
+            updates.append(f"{field} = ?")
+            params.append(value)
+    if updates:
+        params.append(claim_id)
+        conn.execute(f"UPDATE use_case_claims SET {', '.join(updates)} WHERE id = ?", params)
+    return claim_id
+
+
+def read_claims(conn, use_case_id):
+    rows = conn.execute(
+        f"""SELECT {', '.join(CLAIM_FIELDS)} FROM use_case_claims
+            WHERE use_case_id = ? ORDER BY id""",
+        (use_case_id,),
+    ).fetchall()
+    return [dict(zip(CLAIM_FIELDS, row)) for row in rows]
+
+
+def claim_settled_verdict(claim):
+    """The verdict that actually governs this claim, enforcing "no
+    unilateral reject" (reviewer-workflow.md): accepting 'in' needs only
+    the first reviewer, but 'out' or 'not_yet_actionable' isn't settled
+    until a second, independent reviewer has also recorded a verdict --
+    the second reviewer's read is what governs once it exists, since
+    disagreement is exactly what routes a claim back for discussion rather
+    than auto-resolving. Returns None for a claim that isn't settled yet
+    (still awaiting that second look), which callers should treat as
+    "pending," not as any particular verdict."""
+    first = claim["reviewer_verdict"]
+    if first == "in":
+        return "in"
+    if first in ("out", "not_yet_actionable"):
+        return claim["second_reviewer_verdict"]  # None until a second reviewer weighs in
+    return None
+
+
+def rollup_scope(conn, use_case_id):
+    """One of 'in', 'out', 'mixed', 'not_yet_actionable', or None (no
+    claims recorded, or none settled yet) -- see schema/004, bottom
+    comment, for the rule. A claim with no settled verdict at all is
+    treated as not-yet-reviewed and excluded; a use case with at least one
+    settled claim and at least one still-unsettled claim is still reported
+    by its settled claims alone (the dashboard separately surfaces
+    in-review counts, see docs/dashboard.md)."""
+    claims = read_claims(conn, use_case_id)
+    verdicts = {claim_settled_verdict(c) for c in claims}
+    verdicts.discard(None)
+    if not verdicts:
+        return None
+    if verdicts == {"in"}:
+        return "in"
+    if verdicts == {"out"}:
+        return "out"
+    if verdicts == {"not_yet_actionable"}:
+        return "not_yet_actionable"
+    return "mixed"
+
+
+def claims_awaiting_second_look(conn):
+    """(issue_number, claim_label, reviewer_verdict, reviewer) for every
+    claim whose first reviewer called 'out' or 'not_yet_actionable' but no
+    second reviewer has weighed in yet -- the queue a second reviewer
+    actually works from."""
+    return conn.execute(
+        """SELECT uc.github_issue_number, c.claim_label, c.reviewer_verdict, c.reviewer
+           FROM use_case_claims c JOIN use_cases uc ON uc.id = c.use_case_id
+           WHERE c.reviewer_verdict IN ('out', 'not_yet_actionable')
+             AND c.second_reviewer_verdict IS NULL
+           ORDER BY uc.github_issue_number"""
+    ).fetchall()
+
+
 def apply_entry(conn, issue_number, entry):
     """Apply one curation/mappings.yaml entry onto the use_cases row + link
     tables for that issue. Silently skips link targets that don't (yet)
@@ -190,5 +295,8 @@ def apply_entry(conn, issue_number, entry):
         apply_standards_gap_link(conn, use_case_id, gap)
     for other_issue in entry.get("related_use_cases") or []:
         apply_related_link(conn, use_case_id, other_issue)
+
+    for claim_label, claim_fields in (entry.get("claims") or {}).items():
+        apply_claim_update(conn, use_case_id, claim_label, claim_fields)
 
     return True

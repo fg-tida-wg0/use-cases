@@ -1,2 +1,3 @@
 requests
 PyYAML
+anthropic  # only needed by scripts/classify_scope.py

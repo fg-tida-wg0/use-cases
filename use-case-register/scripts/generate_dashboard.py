@@ -17,21 +17,59 @@ import sys
 from pathlib import Path
 
 from _env import db_path
+import _curation as curation
+
+SCOPE_LABEL_DEFS = {
+    "in": "this claim depends on agent identity, authority, delegation or behavioural enforcement",
+    "out": "doesn't need an autonomous agent to exist -- an existing mechanism already covers it",
+    "mixed": "this use case has at least one in-scope claim and at least one out-of-scope claim",
+    "not_yet_actionable": "a real mechanism, but no currently chartered Working Group covers it yet",
+}
+STATUS_LABEL_DEFS = {
+    "new": "just submitted, not yet looked at",
+    "needs_review": "a reviewer has looked but not finished mapping",
+    "mapped": "theme, working group and taxonomy links are set",
+    "wg_input": "handed to a working group as input",
+    "parked": "valid, but not actionable right now",
+    "closed": "done, or the underlying GitHub issue was closed as invalid",
+}
 
 CSS = """
-body { font-family: system-ui, sans-serif; margin: 2rem; color: #1a1a1a; background: #fff; }
-h1 { margin-bottom: 0.25rem; }
-.subtitle { color: #666; margin-top: 0; }
+:root {
+  --navy: #1C2B3A; --navy-soft: #4A5568; --ivory: #F7F4EC; --line: #DCD5C2;
+  --gold: #B08D57; --gold-soft: #EADFC8; --in: #2F6F6B; --in-soft: #DEEBE9;
+  --out: #9A4B3B; --out-soft: #F4E2DC; --mixed: #8A6D1E; --mixed-soft: #F1E6C4;
+}
+body { font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; padding: 2rem; color: var(--navy); background: var(--ivory); max-width: 1100px; }
+h1 { font-family: 'Source Serif 4', Georgia, serif; margin-bottom: 0.25rem; }
+.subtitle { color: var(--navy-soft); margin-top: 0; }
 .cards { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
-.card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.5rem; min-width: 160px; }
-.card .value { font-size: 2rem; font-weight: 700; }
-.card .label { color: #666; font-size: 0.85rem; }
-table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
-th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #eee; font-size: 0.9rem; }
-th { background: #fafafa; }
-section h2 { border-top: 2px solid #eee; padding-top: 1.5rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.5rem; min-width: 160px; }
+.card .value { font-size: 2rem; font-weight: 700; font-family: 'Source Serif 4', Georgia, serif; }
+.card .value.in { color: var(--in); } .card .value.out { color: var(--out); } .card .value.mixed { color: var(--mixed); }
+.card .label { color: var(--navy-soft); font-size: 0.85rem; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; background: #fff; }
+th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+th { background: #EFEADE; }
+section h2 { font-family: 'Source Serif 4', Georgia, serif; border-top: 2px solid var(--line); padding-top: 1.5rem; }
 .empty { color: #888; font-style: italic; }
-a { color: #0655c4; }
+a { color: var(--gold); }
+.pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; margin: 1.5rem 0; }
+.pstep { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem 1rem; font-size: 0.85rem; }
+.pstep b { display: block; margin-bottom: 0.3rem; font-size: 0.95rem; }
+.pstep .hidden-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  background: #E4E3DD; color: #5B6472; border-radius: 100px; padding: 0.1rem 0.5rem; margin-top: 0.4rem; }
+.bars { margin: 1rem 0 1.5rem 0; }
+.bar-row { display: grid; grid-template-columns: 140px 1fr 40px; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; font-size: 0.9rem; }
+.bar-track { height: 10px; background: #EFEADE; border-radius: 100px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 100px; }
+.bar-fill.in { background: var(--in); } .bar-fill.out { background: var(--out); } .bar-fill.mixed { background: var(--mixed); }
+.pill { font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.6rem; border-radius: 100px; display: inline-block; }
+.pill.in { background: var(--in-soft); color: var(--in); } .pill.out { background: var(--out-soft); color: var(--out); }
+.pill.mixed { background: var(--mixed-soft); color: var(--mixed); } .pill.status { background: #EFEADE; color: var(--navy-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; margin: 1rem 0; font-size: 0.85rem; }
+.legend-item { display: flex; align-items: baseline; gap: 0.4rem; }
+.legend-item .pill { flex-shrink: 0; }
 """
 
 
@@ -44,6 +82,24 @@ def fetch_use_cases(conn):
         """SELECT github_issue_number, title, github_issue_url, review_status, priority
            FROM use_cases ORDER BY github_issue_number"""
     ).fetchall()
+
+
+def fetch_scope_rollups(conn):
+    """{github_issue_number: rollup} for every use case with at least one
+    settled claim. See _curation.rollup_scope for the rollup rule."""
+    rows = conn.execute("SELECT id, github_issue_number FROM use_cases").fetchall()
+    out = {}
+    for use_case_id, issue_number in rows:
+        rollup = curation.rollup_scope(conn, use_case_id)
+        if rollup is not None:
+            out[issue_number] = rollup
+    return out
+
+
+def fetch_flagged_claims(conn):
+    """Claims awaiting a second reviewer (first read was out/not_yet_actionable,
+    no second read yet) -- see _curation.claims_awaiting_second_look."""
+    return curation.claims_awaiting_second_look(conn)
 
 
 def fetch_by_status(conn, status):
@@ -92,27 +148,89 @@ def fetch_explicit_related(conn):
     ).fetchall()
 
 
-def render_cards(conn):
+def render_cards(conn, scope_rollups):
     total = conn.execute("SELECT COUNT(*) FROM use_cases").fetchone()[0]
-    unreviewed = conn.execute("SELECT COUNT(*) FROM use_cases WHERE review_status = 'new'").fetchone()[0]
-    mapped = conn.execute("SELECT COUNT(*) FROM use_cases WHERE review_status = 'mapped'").fetchone()[0]
     themes_supported = conn.execute(
         "SELECT COUNT(DISTINCT theme_id) FROM use_case_theme_links"
     ).fetchone()[0]
     gaps = conn.execute("SELECT COUNT(*) FROM standards_gaps").fetchone()[0]
+    wgs_engaged = conn.execute(
+        "SELECT COUNT(DISTINCT working_group_id) FROM use_case_working_group_links"
+    ).fetchone()[0]
+
+    reviewed = len(scope_rollups)
+    in_scope = sum(1 for v in scope_rollups.values() if v == "in")
+    out_scope = sum(1 for v in scope_rollups.values() if v == "out")
+    mixed = sum(1 for v in scope_rollups.values() if v == "mixed")
 
     cards = [
-        ("Total use cases", total),
-        ("Unreviewed", unreviewed),
-        ("Mapped", mapped),
-        ("Themes with support", themes_supported),
-        ("Standards gaps identified", gaps),
+        ("Total use cases", total, ""),
+        ("Use cases reviewed", reviewed, ""),
+        ("In scope", in_scope, "in"),
+        ("Out of scope", out_scope, "out"),
+        ("Mixed", mixed, "mixed"),
+        ("Working groups engaged", wgs_engaged, ""),
     ]
     items = "".join(
-        f'<div class="card"><div class="value">{value}</div><div class="label">{esc(label)}</div></div>'
-        for label, value in cards
+        f'<div class="card"><div class="value {cls}">{value}</div><div class="label">{esc(label)}</div></div>'
+        for label, value, cls in cards
     )
-    return f'<div class="cards">{items}</div>'
+    extra = f'<div class="card"><div class="value">{themes_supported}</div><div class="label">Themes with support</div></div>' \
+            f'<div class="card"><div class="value">{gaps}</div><div class="label">Standards gaps identified</div></div>'
+    return f'<div class="cards">{items}{extra}</div>'
+
+
+def render_pipeline():
+    steps = [
+        ("01", "Submit", "Any GitHub issue against the template. Nobody is turned away before review.", None),
+        ("02", "Auto-classify", "Splits the submission into claims and scores each one against a WG-fit test, in scope / out / not yet actionable, with a confidence level.", "Hidden from reviewer"),
+        ("03", "Reviewer (blind)", "Applies the structural-mechanism and WG-fit tests independently, claim by claim, before seeing the classifier's guess.", None),
+        ("04", "Reveal & second look", "The machine's guess is shown only now. A claim can't close as out of scope / not yet actionable on one read alone.", None),
+        ("05", "Route to WG", "In-scope claims are tagged to a theme and a primary/secondary working group.", None),
+    ]
+    cells = []
+    for num, title, body, tag in steps:
+        tag_html = f'<span class="hidden-tag">{esc(tag)}</span>' if tag else ""
+        cells.append(f'<div class="pstep"><b>{esc(num)}&nbsp;&middot;&nbsp;{esc(title)}</b>{body}{tag_html}</div>')
+    return f'<div class="pipeline">{"".join(cells)}</div>'
+
+
+def render_scope_bars(scope_rollups):
+    reviewed = len(scope_rollups)
+    if reviewed == 0:
+        return '<p class="empty">No use cases reviewed yet.</p>'
+    counts = {"in": 0, "out": 0, "mixed": 0}
+    for v in scope_rollups.values():
+        counts[v if v in counts else "mixed"] = counts.get(v if v in counts else "mixed", 0) + 1
+    rows = []
+    for key, label in (("in", "In scope"), ("out", "Out of scope"), ("mixed", "Mixed")):
+        n = counts[key]
+        pct = round(100 * n / reviewed) if reviewed else 0
+        rows.append(
+            f'<div class="bar-row"><div>{esc(label)}</div>'
+            f'<div class="bar-track"><div class="bar-fill {key}" style="width:{pct}%"></div></div>'
+            f'<div>{n}</div></div>'
+        )
+    return f'<div class="bars">{"".join(rows)}</div><p class="subtitle">{reviewed} use cases reviewed so far, out of the full register.</p>'
+
+
+def render_legend():
+    items = []
+    for key, defn in SCOPE_LABEL_DEFS.items():
+        items.append(f'<div class="legend-item"><span class="pill {SCOPE_CSS_CLASS.get(key, "status")}">scope: {esc(key)}</span> {esc(defn)}</div>')
+    for key, defn in STATUS_LABEL_DEFS.items():
+        items.append(f'<div class="legend-item"><span class="pill status">status: {esc(key)}</span> {esc(defn)}</div>')
+    return f'<div class="legend">{"".join(items)}</div>'
+
+
+def render_flagged(conn):
+    rows = fetch_flagged_claims(conn)
+    if not rows:
+        return '<p class="empty">Nothing currently awaiting a second reviewer.</p>'
+    items = []
+    for issue_number, claim_label, verdict, reviewer in rows:
+        items.append(f"<li>#{issue_number} &mdash; {esc(claim_label)}: first read was <b>{esc(verdict)}</b> (by {esc(reviewer or 'unknown')}) &mdash; needs an independent second read before it can close</li>")
+    return f"<ul>{''.join(items)}</ul>"
 
 
 def render_use_case_table(rows, columns=("Issue", "Title")):
@@ -129,15 +247,21 @@ def render_use_case_table(rows, columns=("Issue", "Title")):
     return f"<table><tr>{header}</tr>{''.join(body_rows)}</table>"
 
 
-def render_full_table(rows):
+SCOPE_CSS_CLASS = {"in": "in", "out": "out", "mixed": "mixed", "not_yet_actionable": "mixed"}
+
+
+def render_full_table(rows, scope_rollups):
     if not rows:
         return '<p class="empty">None.</p>'
-    header = "<tr><th>Issue</th><th>Title</th><th>Status</th><th>Priority</th></tr>"
+    header = "<tr><th>Issue</th><th>Title</th><th>Status</th><th>Scope</th><th>Priority</th></tr>"
     body_rows = []
     for issue_number, title, url, status, priority in rows:
+        scope = scope_rollups.get(issue_number)
+        scope_cell = f'<span class="pill {SCOPE_CSS_CLASS.get(scope, "status")}">{esc(scope)}</span>' if scope else '<span class="pill status">unreviewed</span>'
         body_rows.append(
             f'<tr><td><a href="{esc(url)}">#{issue_number}</a></td>'
-            f"<td>{esc(title)}</td><td>{esc(status)}</td><td>{esc(priority)}</td></tr>"
+            f"<td>{esc(title)}</td><td><span class=\"pill status\">{esc(status)}</span></td>"
+            f"<td>{scope_cell}</td><td>{esc(priority)}</td></tr>"
         )
     return f"<table>{header}{''.join(body_rows)}</table>"
 
@@ -188,6 +312,7 @@ def build_html(conn):
     by_theme = fetch_grouped(conn, "themes", "name", "theme_id", "use_case_theme_links", "use_case_id")
     by_wg = fetch_grouped(conn, "working_groups", "slug", "working_group_id", "use_case_working_group_links", "use_case_id")
     candidate_terms = fetch_candidate_taxonomy_terms(conn)
+    scope_rollups = fetch_scope_rollups(conn)
 
     candidate_terms_table = "".join(
         f"<tr><td>{esc(term)}</td><td>{esc(definition)}</td></tr>" for term, definition in candidate_terms
@@ -201,6 +326,7 @@ def build_html(conn):
 <head>
 <meta charset="utf-8">
 <title>FG-TIDA Use-Case Register</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>{CSS}</style>
 </head>
 <body>
@@ -208,11 +334,32 @@ def build_html(conn):
 <p class="subtitle">Read-only snapshot, rebuilt daily from GitHub Issues + reviewer curation.
 Submit a use case via <a href="{esc(new_issue_url)}">GitHub Issues</a>.</p>
 
-{render_cards(conn)}
+{render_cards(conn, scope_rollups)}
+
+<section>
+<h2>How a submission gets reviewed</h2>
+<p class="subtitle">Intake stays open to everyone. Scope is judged per claim, not per whole submission --
+full criteria in <a href="reviewer-workflow.md">the reviewer workflow</a>.</p>
+{render_pipeline()}
+</section>
+
+<section>
+<h2>Scope at a glance</h2>
+<p class="subtitle">Reviewed use cases only -- not-yet-reviewed ones aren't counted in these shares.</p>
+{render_scope_bars(scope_rollups)}
+{render_legend()}
+</section>
+
+<section>
+<h2>Awaiting a second reviewer</h2>
+<p class="subtitle">A claim can't close as out of scope / not yet actionable until a second, independent reviewer has weighed in.</p>
+{render_flagged(conn)}
+</section>
 
 <section>
 <h2>All use cases</h2>
-{render_full_table(all_use_cases)}
+<p class="subtitle">Sorted by issue number -- doubt-based sorting arrives with the automatic classifier.</p>
+{render_full_table(all_use_cases, scope_rollups)}
 </section>
 
 <section>
