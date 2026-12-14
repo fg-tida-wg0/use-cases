@@ -1,7 +1,7 @@
 ---
 name: FG-TIDA Use Case Proposal
-about: Submit a use case to the ITU-T Focus Group on Trust and Interoperable Digital
-  Identity for Agentic AI
+about: Submit a use case to the ITU-T Focus Group on Trust and Identity for
+  Humans and Agentic AI
 title: "[Use Case] <short title>"
 labels: use-case
 assignees: ''

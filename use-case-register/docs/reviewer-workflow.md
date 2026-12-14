@@ -23,7 +23,7 @@ For each use case in the queue (`review_use_case.py --list-unreviewed`):
 1. Is it valid and relevant to FG-TIDA's scope? (see "Checking scope and
    relevance" below)
 2. Which theme or working group does it support?
-   `--add-theme "Delegation"` / `--add-wg wg1-ra-aai`
+   `--add-theme "Delegation"` / `--add-wg wg1-cdra:primary`
 3. What standards gap does it reveal, if any?
    `--add-standards-gap "..."`
 4. Does it introduce or reinforce a taxonomy term?
@@ -93,11 +93,16 @@ Apply these in order:
      **not yet actionable**, flagged rather than rejected.
 
 3. **Mechanism-gap test (corroboration, only reached if step 1 found
-   nothing on either axis).** Can you actually name an existing mechanism —
-   not infer one from a citation list — that already fully covers the
-   non-agent version of this problem? If yes, that corroborates "out of
-   scope." If you can't point to one, don't reject on step 1 alone; flag it
-   for a second reviewer instead.
+   nothing on either axis).** Start from the submission itself — the issue
+   template's **Section 7, "Duplication check,"** already asks the
+   submitter to name existing standards or SDOs that touch the case and
+   explain why that work doesn't already solve it (required under ITU-T
+   Recommendation A.7 clause 7). Read that before doing your own search:
+   does the submitter's own answer already cover the non-agent version of
+   this problem? If it does, or if you can independently name a mechanism
+   it missed, that corroborates "out of scope." If Section 7 is blank, or
+   names something that doesn't actually close the gap, don't reject on
+   step 1 alone; flag it for a second reviewer instead.
 
 4. **Substitution test (tiebreaker only).** Only if the above disagree or
    none gives a confident read: would the problem survive, unchanged, if

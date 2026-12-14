@@ -52,8 +52,11 @@ licensing-compliance question in the same issue is not).
      is generative (could a deterministic script fail this same way)?
    - If yes — does it match a real, currently chartered Working Group's
      scope? (Check the roster, don't guess from memory.)
-   - If you genuinely can't find a mechanism at all, can you *name* an
-     existing non-agent mechanism that already covers it?
+   - If you genuinely can't find a mechanism at all, check the
+     submission's own **Section 7 (Duplication check)** first — the
+     submitter was already asked to name existing standards and explain
+     the gap. Does their answer already cover the non-agent version? If
+     not, can *you* name something that does?
 4. **Record your own read before looking at anything else** — don't peek
    at a classifier guess first if one exists for this claim.
 5. **If your read is "in,"** you're done — tag the theme/Working Group and

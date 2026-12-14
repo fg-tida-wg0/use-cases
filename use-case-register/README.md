@@ -10,8 +10,9 @@ see statistics, map use cases to themes and working groups, and track
 recurring standards gaps over time — without asking submitters to classify
 their own use case up front.
 
-See `docs/design.md` for the full rationale and `docs/reviewer-workflow.md`
-for how a reviewer curates a synced use case.
+New to reviewing? Start with `docs/getting-started-for-reviewers.md` for a
+plain-language walkthrough. See `docs/design.md` for the full rationale and
+`docs/reviewer-workflow.md` for the complete technical criteria.
 
 ## Quickstart
 
@@ -20,12 +21,13 @@ cd use-case-register
 pip install -r requirements.txt
 cp examples/.env.example .env   # fill in GITHUB_TOKEN
 
-python scripts/init_db.py              # creates register.db, seeds themes/WGs
+python scripts/init_db.py              # creates register.db
+python scripts/load_reference_data.py  # seeds themes/WGs from curation/reference-data.yaml
 python scripts/sync_github_issues.py   # pulls issues labeled "use-case"
 
 python scripts/review_use_case.py --list-unreviewed
 python scripts/review_use_case.py --issue 12 --status mapped \
-    --summary "..." --reviewer alice --add-theme Delegation --add-wg wg1-ra-aai
+    --summary "..." --reviewer alice --add-theme Delegation --add-wg wg1-cdra:primary
 # ^ also writes curation/mappings.yaml — commit that file so CI picks it up
 
 python scripts/export_register_csv.py --out register-export.csv
@@ -37,10 +39,10 @@ python scripts/generate_dashboard.py --out dashboard/index.html
 ## What's here
 
 ```
-schema/     SQLite DDL + seed data (themes, wg1-ra-aai)
-scripts/    sync, reviewer CLI, curation loader, dashboard generator, CSV export
-curation/   mappings.yaml — committed, human-reviewed reviewer tagging (source of truth)
-docs/       design notes, reviewer workflow, dashboard
+schema/     SQLite DDL (structure only -- see curation/reference-data.yaml for the actual WG/theme roster)
+scripts/    sync, reviewer CLI, scope classifier, curation loader, dashboard generator, CSV export
+curation/   mappings.yaml (committed reviewer tagging) + reference-data.yaml (the WG/theme roster)
+docs/       design notes, reviewer workflow, getting-started guide, dashboard
 examples/   .env template and a sample export
 ```
 
