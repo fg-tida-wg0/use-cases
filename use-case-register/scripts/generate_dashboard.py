@@ -334,12 +334,22 @@ def render_related(conn):
 
 def build_html(conn):
     all_use_cases = fetch_use_cases(conn)
-    unreviewed = fetch_by_status(conn, "new")
     unmapped = fetch_unmapped(conn)
     by_theme = fetch_grouped(conn, "themes", "name", "theme_id", "use_case_theme_links", "use_case_id")
     by_wg = fetch_grouped(conn, "working_groups", "slug", "working_group_id", "use_case_working_group_links", "use_case_id")
     candidate_terms = fetch_candidate_taxonomy_terms(conn)
     scope_rollups = fetch_scope_rollups(conn)
+    # Driven by whether a use case actually has a settled scope verdict, not
+    # by review_status -- a use case moved back to unscored (see
+    # _curation.claim_settled_verdict) keeps whatever status it last had,
+    # so status alone would miss it here. Excludes anything already shown
+    # in the second-review queue above -- those HAVE been reviewed once,
+    # just not settled yet, which is a different thing from untouched.
+    pending_second_look = {issue for issue, _label, _verdict, _reviewer in fetch_flagged_claims(conn)}
+    unreviewed = [
+        row[:3] for row in all_use_cases
+        if row[0] not in scope_rollups and row[0] not in pending_second_look
+    ]
 
     candidate_terms_table = "".join(
         f"<tr><td>{esc(term)}</td><td>{esc(definition)}</td></tr>" for term, definition in candidate_terms
