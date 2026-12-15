@@ -57,12 +57,12 @@
       settled_by_test: structural-mechanism
   priority: null
   related_use_cases: []
-  review_notes: 'Lower confidence than other claims in this batch -- the agent-specific
-    angle (opaque internal reconstruction vs. an always-logged deterministic trigger)
-    is real but more debatable than e.g. #4/#5/#33'
-  review_status: needs_review
-  reviewed_at: '2026-12-15 06:07:30'
-  reviewer: claude
+  review_notes: No clean WG fit -- forensic representation-to-action lineage question,
+    not identity/delegation/discovery/attestation-freshness. Flagging as a possible
+    structural gap rather than forcing a WG.
+  review_status: wg_input
+  reviewed_at: '2026-12-15 14:06:29'
+  reviewer: trisha
   standards_gaps: []
   summary: Whether an agent action actually descended from an approved representation,
     or was independently reconstructed, when the two are indistinguishable from the
@@ -156,15 +156,19 @@
   - 30
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:44'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:06:29'
+  reviewer: trisha
   standards_gaps: []
   summary: Agent-team medical-device compliance deliverables need authority, verification
     and evidence semantics
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
 '17':
   claims:
     multi-obligation verdict at send time:
@@ -272,15 +276,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 06:07:30'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:06:32'
+  reviewer: trisha
   standards_gaps: []
   summary: A child's AI assistant acts across services under parent-set limits, and
     the receiving service must authorize it without needing the child's full identity
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '25':
   claims:
     cross-border evidence attestation:
@@ -307,15 +313,19 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 06:07:30'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:32'
+  reviewer: trisha
   standards_gaps: []
   summary: AI-produced regulatory compliance evidence needs cross-jurisdiction trust
     signals so a foreign regulator can machine-verify it came from a governed process
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: secondary
+    wg3-discovery: primary
+  working_groups:
+  - wg1-cdra
+  - wg3-discovery
 '26':
   claims:
     discovery-time identity verification:
@@ -340,14 +350,16 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:44'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:32'
+  reviewer: trisha
   standards_gaps: []
   summary: Discovering and verifying an unknown agent's identity before use
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg3-discovery: primary
+  working_groups:
+  - wg3-discovery
 '27':
   claims:
     registration/discovery governance layering:
@@ -372,15 +384,19 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:44'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:33'
+  reviewer: trisha
   standards_gaps: []
   summary: Layered governance for identifiers, registration, discovery and credentials
     in agent infrastructure
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: secondary
+    wg3-discovery: primary
+  working_groups:
+  - wg1-cdra
+  - wg3-discovery
 '28':
   claims:
     Identity and Attribution of Agent Actions:
@@ -427,14 +443,18 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:44'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:06:39'
+  reviewer: trisha
   standards_gaps: []
   summary: Reconstructing what an unattended long-running agent did under one delegation
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
 '30':
   claims:
     Verifiable Authority and Evidence Semantics:
@@ -482,15 +502,19 @@
   - 14
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:44'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:06:42'
+  reviewer: trisha
   standards_gaps: []
   summary: Agent-team medical-device compliance, verifiable authority and evidence
     semantics
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
 '31':
   claims:
     Decentralized Agent Identity Infrastructure:
@@ -539,15 +563,19 @@
   - 32
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:44'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:33'
+  reviewer: trisha
   standards_gaps: []
   summary: Proposes a decentralized agent identity infrastructure (DIDs, ERC-8004,
     attestation registries)
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg3-discovery: secondary
+  working_groups:
+  - wg1-cdra
+  - wg3-discovery
 '32':
   claims:
     Decentralized Agent Identity Infrastructure:
@@ -595,14 +623,18 @@
   - 31
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:44'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:33'
+  reviewer: trisha
   standards_gaps: []
   summary: 'Same decentralized agent identity infrastructure proposal as #31'
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg3-discovery: secondary
+  working_groups:
+  - wg1-cdra
+  - wg3-discovery
 '33':
   claims:
     derived authority validity after upstream change:
@@ -628,16 +660,18 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 06:07:30'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:06:48'
+  reviewer: trisha
   standards_gaps: []
   summary: An upstream agent's model is updated after it issued authority to a downstream
     agent, and the question is whether that derived authority still holds before an
     irreversible payment
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '35':
   claims:
     attested software evidence (WG1 claim):
@@ -680,17 +714,24 @@
       settled_by_test: structural-mechanism
   priority: null
   related_use_cases: []
-  review_notes: null
-  review_status: needs_review
-  reviewed_at: '2026-12-15 06:07:31'
-  reviewer: claude
+  review_notes: 'Submitter explicitly splits this into two equal claims: attested-software
+    evidence (WG1) and spending-authority check (WG2). Tool only supports one declared
+    primary per use case -- WG1 recorded primary, WG2 secondary; treat both as equally
+    load-bearing.'
+  review_status: mapped
+  reviewed_at: '2026-12-15 14:12:09'
+  reviewer: trisha
   standards_gaps: []
   summary: A seller checks a paying agent's attested software build and the user's
     spending authority before committing to paid work
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
 '37':
   claims:
     Cross-border trade identity verification:
@@ -737,15 +778,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:45'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:33'
+  reviewer: trisha
   standards_gaps: []
   summary: Cross-border B2B trade where each side's agent must verify the other is
     a registered, authorized business
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg3-discovery: primary
+  working_groups:
+  - wg3-discovery
 '38':
   claims:
     Multi-level Delegation with Cumulative Limits:
@@ -798,15 +841,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:58:54'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:06:52'
+  reviewer: trisha
   standards_gaps: []
   summary: Multi-level procurement delegation with cumulative limits and revocation
     on role change
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '39':
   claims:
     Continuity of Delegation Across Provider Change:
@@ -911,14 +956,16 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:45'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:06:54'
+  reviewer: trisha
   standards_gaps: []
   summary: Citizen's assistant applies for a public service; later changes AI provider
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '4':
   claims:
     Federated ecosystem defense for delegated multi-agent workflows:
@@ -968,16 +1015,18 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 06:07:30'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:06:24'
+  reviewer: trisha
   standards_gaps: []
   summary: Delegated agent drifts outside its original scope across independently
     governed organizations, with no interoperable way to correlate evidence or coordinate
     containment
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '42':
   claims:
     Post-execution evidence gap in metered agent-to-agent settlement:
@@ -1066,14 +1115,18 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:58:54'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:06:57'
+  reviewer: trisha
   standards_gaps: []
   summary: Trusting AI-agent commands in OT control of critical infrastructure
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
 '46':
   claims:
     standing delegation re-conferral:
@@ -1099,15 +1152,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:45'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:00'
+  reviewer: trisha
   standards_gaps: []
   summary: Standing delegation re-conferred to every agent act, across two governing
     regimes
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '49':
   claims:
     Patient-delegated caregiver AI agent for regulated healthcare transactions:
@@ -1154,15 +1209,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:45'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:03'
+  reviewer: trisha
   standards_gaps: []
   summary: Patient-delegated caregiver agent across independently governed healthcare
     organizations
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '5':
   claims:
     service identity attestation:
@@ -1188,15 +1245,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 06:07:30'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:06:26'
+  reviewer: trisha
   standards_gaps: []
   summary: An intermediary silently serves a different model than the one requested,
     undetectable by the user
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+  working_groups:
+  - wg1-cdra
 '50':
   claims:
     Establishing Trust and Authority for AI Agents in Major Events:
@@ -1281,14 +1340,18 @@
   - 79
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:46'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:05'
+  reviewer: trisha
   standards_gaps: []
   summary: Continuous privacy-preserving age/minor protection across human-agent interactions
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
 '52':
   claims:
     cross-border identity binding:
@@ -1314,15 +1377,19 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:46'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:34'
+  reviewer: trisha
   standards_gaps: []
   summary: Cross-border agent identity verification and binding to legal entities
     via DIDs/VCs
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: secondary
+    wg3-discovery: primary
+  working_groups:
+  - wg2-ibea
+  - wg3-discovery
 '53':
   claims:
     Evidence-gated release and lifecycle control for a hospital-deployed medical AI agent:
@@ -1370,15 +1437,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:46'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:10'
+  reviewer: trisha
   standards_gaps: []
   summary: Evidence-gated release and lifecycle control for a hospital-deployed medical
     agent
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '54':
   claims:
     Delegated physical action on an identified object across a cryptographic migration:
@@ -1429,15 +1498,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:46'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:13'
+  reviewer: trisha
   standards_gaps: []
   summary: Delegated physical action across a cryptographic migration (classical to
     post-quantum)
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+  working_groups:
+  - wg1-cdra
 '56':
   claims:
     inter-org declaration reliance:
@@ -1467,15 +1538,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:58:54'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:34'
+  reviewer: trisha
   standards_gaps: []
   summary: Relying on another organization's declaration about its agent, with later
     versioned evidence of what was relied on
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg3-discovery: primary
+  working_groups:
+  - wg3-discovery
 '58':
   claims:
     cross-domain action-time verification:
@@ -1501,15 +1574,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:46'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:17'
+  reviewer: trisha
   standards_gaps: []
   summary: Verifying agent identity, authority and status across organizational trust
     domains
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+  working_groups:
+  - wg1-cdra
 '6':
   claims:
     grant scope at changed purpose:
@@ -1570,15 +1645,19 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:47'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:34'
+  reviewer: trisha
   standards_gaps: []
   summary: Anchoring agent identity in digital identifiers for cross-platform delegated
     authority
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+    wg3-discovery: secondary
+  working_groups:
+  - wg2-ibea
+  - wg3-discovery
 '62':
   claims:
     A principal who can no longer withdraw their agent:
@@ -1626,15 +1705,19 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:47'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:21'
+  reviewer: trisha
   standards_gaps: []
   summary: A principal who can no longer withdraw their agent (revocation edge case,
     including after death)
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
 '63':
   claims:
     cross-border registrar architecture:
@@ -1718,15 +1801,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:47'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:24'
+  reviewer: trisha
   standards_gaps: []
   summary: Assistant pays a supplier invoice; the invoice text itself tries to redirect
     the agent to a different payee
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '68':
   claims:
     Identity and Authority in Software Supply Chain:
@@ -1774,14 +1859,18 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:47'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:35'
+  reviewer: trisha
   standards_gaps: []
   summary: Agents and humans across the software/AI supply chain (commit-build-release-deploy)
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg3-discovery: secondary
+  working_groups:
+  - wg1-cdra
+  - wg3-discovery
 '7':
   claims:
     action-time state continuity:
@@ -1844,15 +1933,19 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:47'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:28'
+  reviewer: trisha
   standards_gaps: []
   summary: Agent identity verification and continuous trustworthiness assessment in
     AI commerce
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
 '71':
   claims:
     Authority Check Freshness:
@@ -1898,15 +1991,19 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:48'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:30'
+  reviewer: trisha
   standards_gaps: []
   summary: How stale may an authority check be when an agent pays, under two different
     payment timings
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
 '72':
   claims:
     licensing-compliance check (T-UC1/T-UC3):
@@ -2046,14 +2143,18 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:48'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:34'
+  reviewer: trisha
   standards_gaps: []
   summary: Energy curtailment dispatched under an already-withdrawn authority
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
 '76':
   claims:
     Delegation through an intermediary with low identity assurance and intermittent connectivity:
@@ -2102,15 +2203,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:48'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:36'
+  reviewer: trisha
   standards_gaps: []
   summary: Citizen without a device delegates to a public-service agent via a kiosk
     attendant
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '78':
   claims:
     Identity and Authority in AI-Assisted Public Services:
@@ -2156,15 +2259,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:48'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:39'
+  reviewer: trisha
   standards_gaps: []
   summary: AI assistant for a public official whose role is attested by the national
     identity authority
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '79':
   claims:
     Minimum-age assurance that survives delegation to an AI agent:
@@ -2213,16 +2318,20 @@
   priority: null
   related_use_cases:
   - 51
+  - 80
+  - 81
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:51'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:42'
+  reviewer: trisha
   standards_gaps: []
   summary: Minimum-age assurance that must survive delegation to an AI agent
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '80':
   claims:
     Unique-human assurance for agent-mediated public participation:
@@ -2269,15 +2378,17 @@
   - 79
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:51'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:44'
+  reviewer: trisha
   standards_gaps: []
   summary: Unique-human assurance for agent-mediated public participation, to bound
     agent-generated volume
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '81':
   claims:
     Assurance-equivalent access for people outside the default identity path:
@@ -2328,15 +2439,17 @@
   - 79
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:52'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:47'
+  reviewer: trisha
   standards_gaps: []
   summary: Assurance-equivalent access for people outside the default identity-verification
     path
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '82':
   claims:
     Identity Verification for Voice Agents:
@@ -2383,15 +2496,19 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:52'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:35'
+  reviewer: trisha
   standards_gaps: []
   summary: Voice agent calls a business on a person's behalf; caller ID shows the
     carrier, not the person or their authority
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: secondary
+    wg3-discovery: primary
+  working_groups:
+  - wg2-ibea
+  - wg3-discovery
 '83':
   claims:
     Cross-border engineering engagement verification:
@@ -2439,15 +2556,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:52'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:08:35'
+  reviewer: trisha
   standards_gaps: []
   summary: A cross-border engineering deliverable that a third party later relies
     on
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg3-discovery: primary
+  working_groups:
+  - wg3-discovery
 '84':
   claims:
     Verification of Independent Enforcement System:
@@ -2493,15 +2612,17 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:52'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:53'
+  reviewer: trisha
   standards_gaps: []
   summary: A service provider's agent processes customer data inside a client company's
     systems
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '87':
   claims:
     Behaviour/Enforcement Mechanism:
@@ -2687,12 +2808,14 @@
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:26:53'
-  reviewer: claude
+  reviewed_at: '2026-12-15 14:07:55'
+  reviewer: trisha
   standards_gaps: []
   summary: Whether an agent's authority limits hold the same regardless of the instruction's
     language
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
