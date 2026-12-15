@@ -93,6 +93,11 @@ a { color: var(--gold); }
 .alert-item { display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.9rem; background: rgba(255,255,255,0.06);
   border-radius: 6px; padding: 0.5rem 0.75rem; }
 .alert-item .issue { font-weight: 700; color: var(--gold-soft); flex-shrink: 0; }
+.bubble-cluster { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem 2rem; margin: 1.5rem 0; }
+.bubble-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; max-width: 170px; }
+.bubble { border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff;
+  font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 1.3rem; flex-shrink: 0; }
+.bubble-label { text-align: center; font-size: 0.85rem; font-weight: 600; }
 """
 
 
@@ -337,6 +342,49 @@ def render_donut(data, size=180, thickness=42):
     )
 
 
+def fetch_wg_distribution(conn):
+    """How many use cases are tagged to each chartered Working Group, split
+    primary vs. secondary -- excludes WG0 itself, since this register is
+    WG0's own output, not something routed to it. One use case can count
+    toward more than one WG (a secondary tag), so totals here don't sum to
+    the number of use cases routed."""
+    rows = conn.execute(
+        """SELECT wg.name, l.role, COUNT(*)
+           FROM use_case_working_group_links l
+           JOIN working_groups wg ON wg.id = l.working_group_id
+           WHERE wg.slug != 'wg0-uct'
+           GROUP BY wg.name, l.role"""
+    ).fetchall()
+    by_wg = {}
+    for name, role, n in rows:
+        counts = by_wg.setdefault(name, {"primary": 0, "secondary": 0})
+        counts[role or "secondary"] += n
+    out = [(name, c["primary"], c["secondary"]) for name, c in by_wg.items()]
+    out.sort(key=lambda row: -(row[1] + row[2]))
+    return out
+
+
+def render_wg_bubbles(data, max_diameter=150, min_diameter=60):
+    """Bubble cluster, size by total use cases tagged (primary + secondary)
+    -- borrowed from a 'size = volume' bubble-chart idiom, pure CSS, no
+    chart library, consistent with the rest of this static page."""
+    if not data:
+        return '<p class="empty">No Working Group routing yet.</p>'
+    max_total = max(p + s for _, p, s in data)
+    bubbles = []
+    for i, (name, primary, secondary) in enumerate(data):
+        total = primary + secondary
+        color = DISTRIBUTION_PALETTE[i % len(DISTRIBUTION_PALETTE)]
+        diameter = min_diameter + (max_diameter - min_diameter) * ((total / max_total) ** 0.5) if max_total else min_diameter
+        bubbles.append(
+            f'<div class="bubble-item">'
+            f'<div class="bubble" style="width:{diameter:.0f}px;height:{diameter:.0f}px;background:{color}">{total}</div>'
+            f'<div class="bubble-label">{esc(name)}<br><span class="legend-count">{primary} primary &middot; {secondary} secondary</span></div>'
+            f'</div>'
+        )
+    return f'<div class="bubble-cluster">{"".join(bubbles)}</div>'
+
+
 def render_sector_bars(data):
     """Horizontal bars, not a donut -- a submission can tick several
     sectors, so these counts don't sum to one whole and shouldn't be
@@ -463,6 +511,7 @@ def build_html(conn):
     candidate_terms = fetch_candidate_taxonomy_terms(conn)
     sector_distribution = fetch_sector_distribution(conn)
     theme_distribution = fetch_theme_distribution(conn)
+    wg_distribution = fetch_wg_distribution(conn)
     scope_rollups = fetch_scope_rollups(conn)
     # Driven by whether a use case actually has a settled scope verdict, not
     # by review_status -- a use case moved back to unscored (see
@@ -516,14 +565,18 @@ full criteria in <a href="{esc(reviewer_workflow_url)}">the reviewer workflow</a
 </section>
 
 <section>
-<h2>Sector and theme distribution</h2>
-<p class="subtitle">From submitters' own forms -- Section 1 (sector) and Section 4's marked Primary theme
-(Section 4). A submission can tick several sectors, so the sector bars don't sum to one whole;
-primary theme is one per submission, so that donut does.</p>
+<h2>Sector, theme and Working Group distribution</h2>
+<p class="subtitle">Sector and primary theme come from submitters' own forms (Section 1 and Section 4);
+Working Group comes from reviewer routing, not self-report. A submission can tick several sectors or
+be routed to a secondary WG, so those don't sum to one whole; primary theme is one per submission, so
+that donut does.</p>
 <div class="distribution-grid">
 <div><h3>By sector</h3>{render_sector_bars(sector_distribution)}</div>
 <div><h3>By primary theme</h3>{render_donut(theme_distribution)}</div>
 </div>
+<h3>By Working Group</h3>
+<p class="subtitle">Bubble size is total use cases tagged (primary + secondary).</p>
+{render_wg_bubbles(wg_distribution)}
 </section>
 
 <section>
