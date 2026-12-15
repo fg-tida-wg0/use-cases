@@ -40,6 +40,7 @@ jobs:
           python scripts/load_reference_data.py
           python scripts/sync_github_issues.py
           python scripts/load_curation.py
+          python scripts/extract_submission_fields.py
           python scripts/generate_dashboard.py --out dashboard/index.html
 
       - uses: actions/configure-pages@v5

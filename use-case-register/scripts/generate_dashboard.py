@@ -233,6 +233,33 @@ def render_flagged(conn):
     return f"<ul>{''.join(items)}</ul>"
 
 
+def fetch_triage_signal(conn):
+    """Unreviewed use cases where the submitter's own form shows no
+    taxonomy role AND no theme ticked -- a cheap, deterministic prompt to
+    look closer, never an automated verdict (see extract_submission_fields.py).
+    Only surfaced for use cases not yet reviewed, so it never second-guesses
+    a human's completed read."""
+    return conn.execute(
+        """SELECT uc.github_issue_number, uc.title
+           FROM use_cases uc
+           JOIN use_case_submission_fields f ON f.use_case_id = uc.id
+           WHERE (f.taxonomy_roles_ticked IS NULL OR f.taxonomy_roles_ticked = '')
+             AND (f.themes_ticked IS NULL OR f.themes_ticked = '')
+             AND uc.id NOT IN (
+                 SELECT use_case_id FROM use_case_claims WHERE reviewer_verdict IS NOT NULL
+             )
+           ORDER BY uc.github_issue_number"""
+    ).fetchall()
+
+
+def render_triage_signal(conn):
+    rows = fetch_triage_signal(conn)
+    if not rows:
+        return '<p class="empty">None of the unreviewed submissions trip this signal right now.</p>'
+    items = "".join(f"<li>#{n} &mdash; {esc(t)}</li>" for n, t in rows)
+    return f"<ul>{items}</ul>"
+
+
 def render_use_case_table(rows, columns=("Issue", "Title")):
     if not rows:
         return '<p class="empty">None.</p>'
@@ -363,6 +390,10 @@ plain-language steps and the exact commands. Full technical criteria is in
 <h3>Awaiting a second reviewer -- the actual queue to pick up</h3>
 <p class="subtitle">A claim can't close as out of scope / not yet actionable until a second, independent reviewer has weighed in.</p>
 {render_flagged(conn)}
+
+<h3>Worth a closer look first</h3>
+<p class="subtitle">No taxonomy role and no theme ticked on the submitter's own form &mdash; a cheap, deterministic prompt to look closer before reviewing, never an automatic verdict.</p>
+{render_triage_signal(conn)}
 
 <h3>Unreviewed ({len(unreviewed)})</h3>
 {render_use_case_table(unreviewed)}
