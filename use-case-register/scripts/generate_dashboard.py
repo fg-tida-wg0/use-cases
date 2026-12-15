@@ -81,6 +81,18 @@ a { color: var(--gold); }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .legend-count { color: var(--navy-soft); }
 @media (max-width: 760px) { .distribution-grid { grid-template-columns: 1fr; } }
+.alert-panel { background: var(--navy); color: var(--ivory); border-radius: 8px; padding: 1.2rem 1.5rem; margin: 1rem 0 1.5rem 0; }
+.alert-panel.clear { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+.alert-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
+.alert-badge { background: var(--out); color: #fff; font-weight: 700; font-size: 0.85rem; border-radius: 100px;
+  min-width: 1.6rem; height: 1.6rem; display: flex; align-items: center; justify-content: center; padding: 0 0.4rem; }
+.alert-panel.clear .alert-badge { background: var(--in); }
+.alert-title { font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; font-size: 0.85rem; color: var(--gold-soft); }
+.alert-panel.clear .alert-title { color: var(--navy-soft); }
+.alert-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.alert-item { display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.9rem; background: rgba(255,255,255,0.06);
+  border-radius: 6px; padding: 0.5rem 0.75rem; }
+.alert-item .issue { font-weight: 700; color: var(--gold-soft); flex-shrink: 0; }
 """
 
 
@@ -237,11 +249,23 @@ def render_legend():
 def render_flagged(conn):
     rows = fetch_flagged_claims(conn)
     if not rows:
-        return '<p class="empty">Nothing currently awaiting a second reviewer.</p>'
+        return (
+            '<div class="alert-panel clear"><div class="alert-head">'
+            '<span class="alert-badge">0</span><span class="alert-title">Awaiting second review</span></div>'
+            '<p class="subtitle" style="margin:0">Nothing currently waiting on a second, independent reviewer.</p></div>'
+        )
     items = []
     for issue_number, claim_label, verdict, reviewer in rows:
-        items.append(f"<li>#{issue_number} &mdash; {esc(claim_label)}: first read was <b>{esc(verdict)}</b> (by {esc(reviewer or 'unknown')}) &mdash; needs an independent second read before it can close</li>")
-    return f"<ul>{''.join(items)}</ul>"
+        items.append(
+            f'<div class="alert-item"><span class="issue">#{issue_number}</span>'
+            f"<span>{esc(claim_label)}: first read was <b>{esc(verdict)}</b> (by {esc(reviewer or 'unknown')}) "
+            f"&mdash; needs an independent second read before it can close</span></div>"
+        )
+    return (
+        f'<div class="alert-panel"><div class="alert-head">'
+        f'<span class="alert-badge">{len(rows)}</span><span class="alert-title">Awaiting second review</span></div>'
+        f'<div class="alert-list">{"".join(items)}</div></div>'
+    )
 
 
 DISTRIBUTION_PALETTE = [
@@ -509,8 +533,7 @@ primary theme is one per submission, so that donut does.</p>
 plain-language steps and the exact commands. Full technical criteria is in
 <a href="{esc(reviewer_workflow_url)}">reviewer-workflow.md</a>.</p>
 
-<h3>Awaiting a second reviewer -- the actual queue to pick up</h3>
-<p class="subtitle">A claim can't close as out of scope / not yet actionable until a second, independent reviewer has weighed in.</p>
+<p class="subtitle">A claim can't close as out of scope / not yet actionable until a second, independent reviewer has weighed in -- this is the actual queue to pick up.</p>
 {render_flagged(conn)}
 
 <h3>Worth a closer look first</h3>
