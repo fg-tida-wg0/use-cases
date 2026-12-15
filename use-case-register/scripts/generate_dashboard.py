@@ -370,7 +370,6 @@ plain-language steps and the exact commands. Full technical criteria is in
 
 <section>
 <h2>All use cases</h2>
-<p class="subtitle">Sorted by issue number -- doubt-based sorting arrives with the automatic classifier.</p>
 {render_full_table(all_use_cases, scope_rollups)}
 </section>
 
