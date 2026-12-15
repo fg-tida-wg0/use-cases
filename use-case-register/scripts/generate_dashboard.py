@@ -70,6 +70,17 @@ a { color: var(--gold); }
 .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; margin: 1rem 0; font-size: 0.85rem; }
 .legend-item { display: flex; align-items: baseline; gap: 0.4rem; }
 .legend-item .pill { flex-shrink: 0; }
+.distribution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; margin: 1.5rem 0; }
+.donut-wrap { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.donut { border-radius: 50%; position: relative; flex-shrink: 0; }
+.donut-hole { background: var(--ivory); border-radius: 50%; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 1.5rem; }
+.donut-hole span { font-family: 'IBM Plex Sans', sans-serif; font-weight: 400; font-size: 0.7rem; color: var(--navy-soft); }
+.donut-legend { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-count { color: var(--navy-soft); }
+@media (max-width: 760px) { .distribution-grid { grid-template-columns: 1fr; } }
 """
 
 
@@ -233,6 +244,94 @@ def render_flagged(conn):
     return f"<ul>{''.join(items)}</ul>"
 
 
+DISTRIBUTION_PALETTE = [
+    "#1C2B3A", "#B08D57", "#2F6F6B", "#9A4B3B", "#8A6D1E",
+    "#4A5568", "#6B4E71", "#2E5C8A", "#7A8450", "#A65A2E", "#555555",
+]
+
+
+def fetch_sector_distribution(conn):
+    """Section 1, 'Sector' -- a submission can tick more than one, so
+    counts are per-tick, not per-submission; they don't need to sum to
+    the number of use cases. Sourced from the submitter's own form, same
+    deterministic extraction as the theme/taxonomy triage signal."""
+    rows = conn.execute(
+        "SELECT sectors_ticked FROM use_case_submission_fields WHERE sectors_ticked IS NOT NULL"
+    ).fetchall()
+    counts = {}
+    for (raw,) in rows:
+        for sector in raw.split(", "):
+            counts[sector] = counts.get(sector, 0) + 1
+    return sorted(counts.items(), key=lambda kv: -kv[1])
+
+
+def fetch_theme_distribution(conn):
+    """Section 4's marked Primary theme -- one per submission (mutually
+    exclusive), unlike sector above, so this is a true parts-of-a-whole
+    breakdown. Submissions with no primary ticked are left out, not
+    bucketed as 'none', to keep the chart reading as what was actually
+    declared."""
+    rows = conn.execute(
+        "SELECT theme_primary, COUNT(*) FROM use_case_submission_fields "
+        "WHERE theme_primary IS NOT NULL AND theme_primary != '' "
+        "GROUP BY theme_primary ORDER BY COUNT(*) DESC"
+    ).fetchall()
+    return [(theme, n) for theme, n in rows]
+
+
+def render_donut(data, size=180, thickness=42):
+    """A parts-of-a-whole donut built from a single CSS conic-gradient --
+    no JS, no SVG, no chart library, consistent with the rest of this
+    static page."""
+    total = sum(n for _, n in data)
+    if total == 0:
+        return '<p class="empty">Nothing to show yet.</p>'
+    stops = []
+    acc = 0.0
+    legend_items = []
+    for i, (label, n) in enumerate(data):
+        color = DISTRIBUTION_PALETTE[i % len(DISTRIBUTION_PALETTE)]
+        start_pct = 100 * acc / total
+        acc += n
+        end_pct = 100 * acc / total
+        stops.append(f"{color} {start_pct:.2f}% {end_pct:.2f}%")
+        pct = round(100 * n / total)
+        legend_items.append(
+            f'<div class="legend-item"><span class="dot" style="background:{color}"></span>'
+            f'{esc(label)} <span class="legend-count">{n} &middot; {pct}%</span></div>'
+        )
+    gradient = ", ".join(stops)
+    hole = size - 2 * thickness
+    return (
+        f'<div class="donut-wrap">'
+        f'<div class="donut" style="width:{size}px;height:{size}px;'
+        f'background:conic-gradient({gradient});">'
+        f'<div class="donut-hole" style="width:{hole}px;height:{hole}px;">{total}<span>total</span></div>'
+        f'</div>'
+        f'<div class="donut-legend">{"".join(legend_items)}</div>'
+        f'</div>'
+    )
+
+
+def render_sector_bars(data):
+    """Horizontal bars, not a donut -- a submission can tick several
+    sectors, so these counts don't sum to one whole and shouldn't be
+    drawn as if they did."""
+    if not data:
+        return '<p class="empty">Nothing to show yet.</p>'
+    max_n = max(n for _, n in data)
+    rows = []
+    for i, (label, n) in enumerate(data):
+        color = DISTRIBUTION_PALETTE[i % len(DISTRIBUTION_PALETTE)]
+        pct = round(100 * n / max_n) if max_n else 0
+        rows.append(
+            f'<div class="bar-row"><div>{esc(label)}</div>'
+            f'<div class="bar-track"><div class="bar-fill" style="width:{pct}%;background:{color}"></div></div>'
+            f'<div>{n}</div></div>'
+        )
+    return f'<div class="bars">{"".join(rows)}</div>'
+
+
 def fetch_triage_signal(conn):
     """Unreviewed use cases where the submitter's own form shows no
     taxonomy role AND no theme ticked -- a cheap, deterministic prompt to
@@ -338,6 +437,8 @@ def build_html(conn):
     by_theme = fetch_grouped(conn, "themes", "name", "theme_id", "use_case_theme_links", "use_case_id")
     by_wg = fetch_grouped(conn, "working_groups", "slug", "working_group_id", "use_case_working_group_links", "use_case_id")
     candidate_terms = fetch_candidate_taxonomy_terms(conn)
+    sector_distribution = fetch_sector_distribution(conn)
+    theme_distribution = fetch_theme_distribution(conn)
     scope_rollups = fetch_scope_rollups(conn)
     # Driven by whether a use case actually has a settled scope verdict, not
     # by review_status -- a use case moved back to unscored (see
@@ -388,6 +489,17 @@ full criteria in <a href="{esc(reviewer_workflow_url)}">the reviewer workflow</a
 <p class="subtitle">Reviewed use cases only -- not-yet-reviewed ones aren't counted in these shares.</p>
 {render_scope_bars(scope_rollups)}
 {render_legend()}
+</section>
+
+<section>
+<h2>Sector and theme distribution</h2>
+<p class="subtitle">From submitters' own forms -- Section 1 (sector) and Section 4's marked Primary theme
+(Section 4). A submission can tick several sectors, so the sector bars don't sum to one whole;
+primary theme is one per submission, so that donut does.</p>
+<div class="distribution-grid">
+<div><h3>By sector</h3>{render_sector_bars(sector_distribution)}</div>
+<div><h3>By primary theme</h3>{render_donut(theme_distribution)}</div>
+</div>
 </section>
 
 <section>

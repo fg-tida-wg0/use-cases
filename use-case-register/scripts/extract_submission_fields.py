@@ -28,6 +28,11 @@ TAXONOMY_ROLES = [
     "Principal", "Relying party", "Builder", "Deployer / Owner",
     "Agent instance", "User", "Infra provider", "Attestor", "Other",
 ]
+SECTORS = [
+    "Education", "Displaced persons / humanitarian", "Health",
+    "Financial services", "Telecom", "Media and publishing", "Logistics",
+    "Energy", "Critical infrastructure", "Smart home / IoT", "Other",
+]
 MATURITY_STATES = ["Hypothetical", "Pilot in progress", "Deployed in production"]
 CONFIDENTIALITY_LEVELS = ["Public", "FG-internal only", "Redact before publication"]
 
@@ -91,11 +96,13 @@ def extract_labeled_field(body, label):
 
 def extract_one(body):
     taxonomy_roles = extract_checkbox_list(body, TAXONOMY_ROLES)
+    sectors = extract_checkbox_list(body, SECTORS)
     themes_ticked, theme_primary = extract_theme_table(body)
     maturity = extract_checkbox_list(body, MATURITY_STATES)
     confidentiality = extract_checkbox_list(body, CONFIDENTIALITY_LEVELS)
     return {
         "taxonomy_roles_ticked": ", ".join(taxonomy_roles) or None,
+        "sectors_ticked": ", ".join(sectors) or None,
         "themes_ticked": ", ".join(themes_ticked) or None,
         "theme_primary": theme_primary,
         "duplication_existing_standards": extract_labeled_field(body, "Existing standards or SDOs"),
@@ -128,12 +135,13 @@ def main():
         fields = extract_one(body or "")
         conn.execute(
             """INSERT INTO use_case_submission_fields
-               (use_case_id, taxonomy_roles_ticked, themes_ticked, theme_primary,
+               (use_case_id, taxonomy_roles_ticked, sectors_ticked, themes_ticked, theme_primary,
                 duplication_existing_standards, duplication_overlap_notes,
                 maturity_status, confidentiality_level, extracted_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
                ON CONFLICT(use_case_id) DO UPDATE SET
                  taxonomy_roles_ticked = excluded.taxonomy_roles_ticked,
+                 sectors_ticked = excluded.sectors_ticked,
                  themes_ticked = excluded.themes_ticked,
                  theme_primary = excluded.theme_primary,
                  duplication_existing_standards = excluded.duplication_existing_standards,
@@ -141,7 +149,8 @@ def main():
                  maturity_status = excluded.maturity_status,
                  confidentiality_level = excluded.confidentiality_level,
                  extracted_at = excluded.extracted_at""",
-            (use_case_id, fields["taxonomy_roles_ticked"], fields["themes_ticked"], fields["theme_primary"],
+            (use_case_id, fields["taxonomy_roles_ticked"], fields["sectors_ticked"],
+             fields["themes_ticked"], fields["theme_primary"],
              fields["duplication_existing_standards"], fields["duplication_overlap_notes"],
              fields["maturity_status"], fields["confidentiality_level"]),
         )
