@@ -2,12 +2,14 @@
 
 ## Why
 
-FG-TIDA has use cases (GitHub Issues), themes (exploratory topics), and one
-working group (`wg1-ra-aai`) so far, plus an emerging need for a shared
-taxonomy across all three. Today, connecting a use case to a theme, spotting
-a recurring standards gap, or answering "how many use cases support WG1"
-means reading every issue by hand. This register exists to make those
-questions answerable without changing how use cases get submitted.
+FG-TIDA has use cases (GitHub Issues), themes (exploratory topics), and a
+growing set of chartered working groups (`wg1-cdra`, `wg2-ibea`,
+`wg3-discovery` so far, with more expected as FG-TIDA charters them), plus
+an emerging need for a shared taxonomy across all three. Today, connecting
+a use case to a theme, spotting a recurring standards gap, or answering
+"how many use cases support a given WG" means reading every issue by hand.
+This register exists to make those questions answerable without changing
+how use cases get submitted.
 
 ## Data flow
 

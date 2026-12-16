@@ -17,21 +17,87 @@ import sys
 from pathlib import Path
 
 from _env import db_path
+import _curation as curation
+
+SCOPE_LABEL_DEFS = {
+    "in": "this claim depends on agent identity, authority, delegation or behavioural enforcement",
+    "out": "doesn't need an autonomous agent to exist -- an existing mechanism already covers it",
+    "mixed": "this use case has at least one in-scope claim and at least one out-of-scope claim",
+    "not_yet_actionable": "a real mechanism, but no currently chartered Working Group covers it yet",
+}
+STATUS_LABEL_DEFS = {
+    "new": "just submitted, not yet looked at",
+    "needs_review": "a reviewer has looked but not finished mapping",
+    "mapped": "theme, working group and taxonomy links are set",
+    "wg_input": "handed to a working group as input",
+    "parked": "valid, but not actionable right now",
+    "closed": "done, or the underlying GitHub issue was closed as invalid",
+}
 
 CSS = """
-body { font-family: system-ui, sans-serif; margin: 2rem; color: #1a1a1a; background: #fff; }
-h1 { margin-bottom: 0.25rem; }
-.subtitle { color: #666; margin-top: 0; }
+:root {
+  --navy: #1C2B3A; --navy-soft: #4A5568; --ivory: #F7F4EC; --line: #DCD5C2;
+  --gold: #B08D57; --gold-soft: #EADFC8; --in: #2F6F6B; --in-soft: #DEEBE9;
+  --out: #9A4B3B; --out-soft: #F4E2DC; --mixed: #8A6D1E; --mixed-soft: #F1E6C4;
+}
+body { font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; padding: 2rem; color: var(--navy); background: var(--ivory); max-width: 1100px; }
+h1 { font-family: 'Source Serif 4', Georgia, serif; margin-bottom: 0.25rem; }
+.subtitle { color: var(--navy-soft); margin-top: 0; }
 .cards { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
-.card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.5rem; min-width: 160px; }
-.card .value { font-size: 2rem; font-weight: 700; }
-.card .label { color: #666; font-size: 0.85rem; }
-table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
-th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #eee; font-size: 0.9rem; }
-th { background: #fafafa; }
-section h2 { border-top: 2px solid #eee; padding-top: 1.5rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.5rem; min-width: 160px; }
+.card .value { font-size: 2rem; font-weight: 700; font-family: 'Source Serif 4', Georgia, serif; }
+.card .value.in { color: var(--in); } .card .value.out { color: var(--out); } .card .value.mixed { color: var(--mixed); }
+.card .label { color: var(--navy-soft); font-size: 0.85rem; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; background: #fff; }
+th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+th { background: #EFEADE; }
+section h2 { font-family: 'Source Serif 4', Georgia, serif; border-top: 2px solid var(--line); padding-top: 1.5rem; }
 .empty { color: #888; font-style: italic; }
-a { color: #0655c4; }
+a { color: var(--gold); }
+.pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; margin: 1.5rem 0; }
+.pstep { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem 1rem; font-size: 0.85rem; }
+.pstep b { display: block; margin-bottom: 0.3rem; font-size: 0.95rem; }
+.pstep .hidden-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  background: #E4E3DD; color: #5B6472; border-radius: 100px; padding: 0.1rem 0.5rem; margin-top: 0.4rem; }
+.bars { margin: 1rem 0 1.5rem 0; }
+.bar-row { display: grid; grid-template-columns: 140px 1fr 40px; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; font-size: 0.9rem; }
+.bar-track { height: 10px; background: #EFEADE; border-radius: 100px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 100px; }
+.bar-fill.in { background: var(--in); } .bar-fill.out { background: var(--out); } .bar-fill.mixed { background: var(--mixed); }
+.pill { font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.6rem; border-radius: 100px; display: inline-block; }
+.pill.in { background: var(--in-soft); color: var(--in); } .pill.out { background: var(--out-soft); color: var(--out); }
+.pill.mixed { background: var(--mixed-soft); color: var(--mixed); } .pill.status { background: #EFEADE; color: var(--navy-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; margin: 1rem 0; font-size: 0.85rem; }
+.legend-item { display: flex; align-items: baseline; gap: 0.4rem; }
+.legend-item .pill { flex-shrink: 0; }
+.distribution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; margin: 1.5rem 0; }
+.donut-wrap { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.donut { border-radius: 50%; position: relative; flex-shrink: 0; }
+.donut-hole { background: var(--ivory); border-radius: 50%; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 1.5rem; }
+.donut-hole span { font-family: 'IBM Plex Sans', sans-serif; font-weight: 400; font-size: 0.7rem; color: var(--navy-soft); }
+.donut-legend { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-count { color: var(--navy-soft); }
+@media (max-width: 760px) { .distribution-grid { grid-template-columns: 1fr; } }
+.alert-panel { background: var(--navy); color: var(--ivory); border-radius: 8px; padding: 1.2rem 1.5rem; margin: 1rem 0 1.5rem 0; }
+.alert-panel.clear { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+.alert-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
+.alert-badge { background: var(--out); color: #fff; font-weight: 700; font-size: 0.85rem; border-radius: 100px;
+  min-width: 1.6rem; height: 1.6rem; display: flex; align-items: center; justify-content: center; padding: 0 0.4rem; }
+.alert-panel.clear .alert-badge { background: var(--in); }
+.alert-title { font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; font-size: 0.85rem; color: var(--gold-soft); }
+.alert-panel.clear .alert-title { color: var(--navy-soft); }
+.alert-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.alert-item { display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.9rem; background: rgba(255,255,255,0.06);
+  border-radius: 6px; padding: 0.5rem 0.75rem; }
+.alert-item .issue { font-weight: 700; color: var(--gold-soft); flex-shrink: 0; }
+.bubble-cluster { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem 2rem; margin: 1.5rem 0; }
+.bubble-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; max-width: 170px; }
+.bubble { border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff;
+  font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 1.3rem; flex-shrink: 0; }
+.bubble-label { text-align: center; font-size: 0.85rem; font-weight: 600; }
 """
 
 
@@ -44,6 +110,24 @@ def fetch_use_cases(conn):
         """SELECT github_issue_number, title, github_issue_url, review_status, priority
            FROM use_cases ORDER BY github_issue_number"""
     ).fetchall()
+
+
+def fetch_scope_rollups(conn):
+    """{github_issue_number: rollup} for every use case with at least one
+    settled claim. See _curation.rollup_scope for the rollup rule."""
+    rows = conn.execute("SELECT id, github_issue_number FROM use_cases").fetchall()
+    out = {}
+    for use_case_id, issue_number in rows:
+        rollup = curation.rollup_scope(conn, use_case_id)
+        if rollup is not None:
+            out[issue_number] = rollup
+    return out
+
+
+def fetch_flagged_claims(conn):
+    """Claims awaiting a second reviewer (first read was out/not_yet_actionable,
+    no second read yet) -- see _curation.claims_awaiting_second_look."""
+    return curation.claims_awaiting_second_look(conn)
 
 
 def fetch_by_status(conn, status):
@@ -92,27 +176,259 @@ def fetch_explicit_related(conn):
     ).fetchall()
 
 
-def render_cards(conn):
+def render_cards(conn, scope_rollups):
     total = conn.execute("SELECT COUNT(*) FROM use_cases").fetchone()[0]
-    unreviewed = conn.execute("SELECT COUNT(*) FROM use_cases WHERE review_status = 'new'").fetchone()[0]
-    mapped = conn.execute("SELECT COUNT(*) FROM use_cases WHERE review_status = 'mapped'").fetchone()[0]
     themes_supported = conn.execute(
         "SELECT COUNT(DISTINCT theme_id) FROM use_case_theme_links"
     ).fetchone()[0]
     gaps = conn.execute("SELECT COUNT(*) FROM standards_gaps").fetchone()[0]
+    wgs_engaged = conn.execute(
+        "SELECT COUNT(DISTINCT working_group_id) FROM use_case_working_group_links"
+    ).fetchone()[0]
+
+    reviewed = len(scope_rollups)
+    in_scope = sum(1 for v in scope_rollups.values() if v == "in")
+    out_scope = sum(1 for v in scope_rollups.values() if v == "out")
+    mixed = sum(1 for v in scope_rollups.values() if v == "mixed")
 
     cards = [
-        ("Total use cases", total),
-        ("Unreviewed", unreviewed),
-        ("Mapped", mapped),
-        ("Themes with support", themes_supported),
-        ("Standards gaps identified", gaps),
+        ("Total use cases", total, ""),
+        ("Use cases reviewed", reviewed, ""),
+        ("In scope", in_scope, "in"),
+        ("Out of scope", out_scope, "out"),
+        ("Mixed", mixed, "mixed"),
+        ("Working groups engaged", wgs_engaged, ""),
     ]
     items = "".join(
-        f'<div class="card"><div class="value">{value}</div><div class="label">{esc(label)}</div></div>'
-        for label, value in cards
+        f'<div class="card"><div class="value {cls}">{value}</div><div class="label">{esc(label)}</div></div>'
+        for label, value, cls in cards
     )
-    return f'<div class="cards">{items}</div>'
+    extra = f'<div class="card"><div class="value">{themes_supported}</div><div class="label">Themes with support</div></div>' \
+            f'<div class="card"><div class="value">{gaps}</div><div class="label">Standards gaps identified</div></div>'
+    return f'<div class="cards">{items}{extra}</div>'
+
+
+def render_pipeline():
+    steps = [
+        ("01", "Submit", "Any GitHub issue against the template. Nobody is turned away before review.", None),
+        ("02", "Auto-classify", "Splits the submission into claims and scores each one against a WG-fit test, in scope / out / not yet actionable, with a confidence level.", "Hidden from reviewer"),
+        ("03", "Reviewer (blind)", "Applies the structural-mechanism and WG-fit tests independently, claim by claim, before seeing the classifier's guess.", None),
+        ("04", "Reveal & second look", "The machine's guess is shown only now. A claim can't close as out of scope / not yet actionable on one read alone.", None),
+        ("05", "Route to WG", "In-scope claims are tagged to a theme and a primary/secondary working group.", None),
+    ]
+    cells = []
+    for num, title, body, tag in steps:
+        tag_html = f'<span class="hidden-tag">{esc(tag)}</span>' if tag else ""
+        cells.append(f'<div class="pstep"><b>{esc(num)}&nbsp;&middot;&nbsp;{esc(title)}</b>{body}{tag_html}</div>')
+    return f'<div class="pipeline">{"".join(cells)}</div>'
+
+
+def render_scope_bars(scope_rollups):
+    reviewed = len(scope_rollups)
+    if reviewed == 0:
+        return '<p class="empty">No use cases reviewed yet.</p>'
+    counts = {"in": 0, "out": 0, "mixed": 0}
+    for v in scope_rollups.values():
+        counts[v if v in counts else "mixed"] = counts.get(v if v in counts else "mixed", 0) + 1
+    rows = []
+    for key, label in (("in", "In scope"), ("out", "Out of scope"), ("mixed", "Mixed")):
+        n = counts[key]
+        pct = round(100 * n / reviewed) if reviewed else 0
+        rows.append(
+            f'<div class="bar-row"><div>{esc(label)}</div>'
+            f'<div class="bar-track"><div class="bar-fill {key}" style="width:{pct}%"></div></div>'
+            f'<div>{n}</div></div>'
+        )
+    return f'<div class="bars">{"".join(rows)}</div><p class="subtitle">{reviewed} use cases reviewed so far, out of the full register.</p>'
+
+
+def render_legend():
+    items = []
+    for key, defn in SCOPE_LABEL_DEFS.items():
+        items.append(f'<div class="legend-item"><span class="pill {SCOPE_CSS_CLASS.get(key, "status")}">scope: {esc(key)}</span> {esc(defn)}</div>')
+    for key, defn in STATUS_LABEL_DEFS.items():
+        items.append(f'<div class="legend-item"><span class="pill status">status: {esc(key)}</span> {esc(defn)}</div>')
+    return f'<div class="legend">{"".join(items)}</div>'
+
+
+def render_flagged(conn):
+    rows = fetch_flagged_claims(conn)
+    if not rows:
+        return (
+            '<div class="alert-panel clear"><div class="alert-head">'
+            '<span class="alert-badge">0</span><span class="alert-title">Awaiting second review</span></div>'
+            '<p class="subtitle" style="margin:0">Nothing currently waiting on a second, independent reviewer.</p></div>'
+        )
+    items = []
+    for issue_number, claim_label, verdict, reviewer in rows:
+        items.append(
+            f'<div class="alert-item"><span class="issue">#{issue_number}</span>'
+            f"<span>{esc(claim_label)}: first read was <b>{esc(verdict)}</b> (by {esc(reviewer or 'unknown')}) "
+            f"&mdash; needs an independent second read before it can close</span></div>"
+        )
+    return (
+        f'<div class="alert-panel"><div class="alert-head">'
+        f'<span class="alert-badge">{len(rows)}</span><span class="alert-title">Awaiting second review</span></div>'
+        f'<div class="alert-list">{"".join(items)}</div></div>'
+    )
+
+
+DISTRIBUTION_PALETTE = [
+    "#1C2B3A", "#B08D57", "#2F6F6B", "#9A4B3B", "#8A6D1E",
+    "#4A5568", "#6B4E71", "#2E5C8A", "#7A8450", "#A65A2E", "#555555",
+]
+
+
+def fetch_sector_distribution(conn):
+    """Section 1, 'Sector' -- a submission can tick more than one, so
+    counts are per-tick, not per-submission; they don't need to sum to
+    the number of use cases. Sourced from the submitter's own form, same
+    deterministic extraction as the theme/taxonomy triage signal."""
+    rows = conn.execute(
+        "SELECT sectors_ticked FROM use_case_submission_fields WHERE sectors_ticked IS NOT NULL"
+    ).fetchall()
+    counts = {}
+    for (raw,) in rows:
+        for sector in raw.split(", "):
+            counts[sector] = counts.get(sector, 0) + 1
+    return sorted(counts.items(), key=lambda kv: -kv[1])
+
+
+def fetch_theme_distribution(conn):
+    """Section 4's marked Primary theme -- one per submission (mutually
+    exclusive), unlike sector above, so this is a true parts-of-a-whole
+    breakdown. Submissions with no primary ticked are left out, not
+    bucketed as 'none', to keep the chart reading as what was actually
+    declared."""
+    rows = conn.execute(
+        "SELECT theme_primary, COUNT(*) FROM use_case_submission_fields "
+        "WHERE theme_primary IS NOT NULL AND theme_primary != '' "
+        "GROUP BY theme_primary ORDER BY COUNT(*) DESC"
+    ).fetchall()
+    return [(theme, n) for theme, n in rows]
+
+
+def render_donut(data, size=180, thickness=42):
+    """A parts-of-a-whole donut built from a single CSS conic-gradient --
+    no JS, no SVG, no chart library, consistent with the rest of this
+    static page."""
+    total = sum(n for _, n in data)
+    if total == 0:
+        return '<p class="empty">Nothing to show yet.</p>'
+    stops = []
+    acc = 0.0
+    legend_items = []
+    for i, (label, n) in enumerate(data):
+        color = DISTRIBUTION_PALETTE[i % len(DISTRIBUTION_PALETTE)]
+        start_pct = 100 * acc / total
+        acc += n
+        end_pct = 100 * acc / total
+        stops.append(f"{color} {start_pct:.2f}% {end_pct:.2f}%")
+        pct = round(100 * n / total)
+        legend_items.append(
+            f'<div class="legend-item"><span class="dot" style="background:{color}"></span>'
+            f'{esc(label)} <span class="legend-count">{n} &middot; {pct}%</span></div>'
+        )
+    gradient = ", ".join(stops)
+    hole = size - 2 * thickness
+    return (
+        f'<div class="donut-wrap">'
+        f'<div class="donut" style="width:{size}px;height:{size}px;'
+        f'background:conic-gradient({gradient});">'
+        f'<div class="donut-hole" style="width:{hole}px;height:{hole}px;">{total}<span>total</span></div>'
+        f'</div>'
+        f'<div class="donut-legend">{"".join(legend_items)}</div>'
+        f'</div>'
+    )
+
+
+def fetch_wg_distribution(conn):
+    """How many use cases are tagged to each chartered Working Group, split
+    primary vs. secondary -- excludes WG0 itself, since this register is
+    WG0's own output, not something routed to it. One use case can count
+    toward more than one WG (a secondary tag), so totals here don't sum to
+    the number of use cases routed."""
+    rows = conn.execute(
+        """SELECT wg.name, l.role, COUNT(*)
+           FROM use_case_working_group_links l
+           JOIN working_groups wg ON wg.id = l.working_group_id
+           WHERE wg.slug != 'wg0-uct'
+           GROUP BY wg.name, l.role"""
+    ).fetchall()
+    by_wg = {}
+    for name, role, n in rows:
+        counts = by_wg.setdefault(name, {"primary": 0, "secondary": 0})
+        counts[role or "secondary"] += n
+    out = [(name, c["primary"], c["secondary"]) for name, c in by_wg.items()]
+    out.sort(key=lambda row: -(row[1] + row[2]))
+    return out
+
+
+def render_wg_bubbles(data, max_diameter=150, min_diameter=60):
+    """Bubble cluster, size by total use cases tagged (primary + secondary)
+    -- borrowed from a 'size = volume' bubble-chart idiom, pure CSS, no
+    chart library, consistent with the rest of this static page."""
+    if not data:
+        return '<p class="empty">No Working Group routing yet.</p>'
+    max_total = max(p + s for _, p, s in data)
+    bubbles = []
+    for i, (name, primary, secondary) in enumerate(data):
+        total = primary + secondary
+        color = DISTRIBUTION_PALETTE[i % len(DISTRIBUTION_PALETTE)]
+        diameter = min_diameter + (max_diameter - min_diameter) * ((total / max_total) ** 0.5) if max_total else min_diameter
+        bubbles.append(
+            f'<div class="bubble-item">'
+            f'<div class="bubble" style="width:{diameter:.0f}px;height:{diameter:.0f}px;background:{color}">{total}</div>'
+            f'<div class="bubble-label">{esc(name)}<br><span class="legend-count">{primary} primary &middot; {secondary} secondary</span></div>'
+            f'</div>'
+        )
+    return f'<div class="bubble-cluster">{"".join(bubbles)}</div>'
+
+
+def render_sector_bars(data):
+    """Horizontal bars, not a donut -- a submission can tick several
+    sectors, so these counts don't sum to one whole and shouldn't be
+    drawn as if they did."""
+    if not data:
+        return '<p class="empty">Nothing to show yet.</p>'
+    max_n = max(n for _, n in data)
+    rows = []
+    for i, (label, n) in enumerate(data):
+        color = DISTRIBUTION_PALETTE[i % len(DISTRIBUTION_PALETTE)]
+        pct = round(100 * n / max_n) if max_n else 0
+        rows.append(
+            f'<div class="bar-row"><div>{esc(label)}</div>'
+            f'<div class="bar-track"><div class="bar-fill" style="width:{pct}%;background:{color}"></div></div>'
+            f'<div>{n}</div></div>'
+        )
+    return f'<div class="bars">{"".join(rows)}</div>'
+
+
+def fetch_triage_signal(conn):
+    """Unreviewed use cases where the submitter's own form shows no
+    taxonomy role AND no theme ticked -- a cheap, deterministic prompt to
+    look closer, never an automated verdict (see extract_submission_fields.py).
+    Only surfaced for use cases not yet reviewed, so it never second-guesses
+    a human's completed read."""
+    return conn.execute(
+        """SELECT uc.github_issue_number, uc.title
+           FROM use_cases uc
+           JOIN use_case_submission_fields f ON f.use_case_id = uc.id
+           WHERE (f.taxonomy_roles_ticked IS NULL OR f.taxonomy_roles_ticked = '')
+             AND (f.themes_ticked IS NULL OR f.themes_ticked = '')
+             AND uc.id NOT IN (
+                 SELECT use_case_id FROM use_case_claims WHERE reviewer_verdict IS NOT NULL
+             )
+           ORDER BY uc.github_issue_number"""
+    ).fetchall()
+
+
+def render_triage_signal(conn):
+    rows = fetch_triage_signal(conn)
+    if not rows:
+        return '<p class="empty">None of the unreviewed submissions trip this signal right now.</p>'
+    items = "".join(f"<li>#{n} &mdash; {esc(t)}</li>" for n, t in rows)
+    return f"<ul>{items}</ul>"
 
 
 def render_use_case_table(rows, columns=("Issue", "Title")):
@@ -129,15 +445,21 @@ def render_use_case_table(rows, columns=("Issue", "Title")):
     return f"<table><tr>{header}</tr>{''.join(body_rows)}</table>"
 
 
-def render_full_table(rows):
+SCOPE_CSS_CLASS = {"in": "in", "out": "out", "mixed": "mixed", "not_yet_actionable": "mixed"}
+
+
+def render_full_table(rows, scope_rollups):
     if not rows:
         return '<p class="empty">None.</p>'
-    header = "<tr><th>Issue</th><th>Title</th><th>Status</th><th>Priority</th></tr>"
+    header = "<tr><th>Issue</th><th>Title</th><th>Status</th><th>Scope</th><th>Priority</th></tr>"
     body_rows = []
     for issue_number, title, url, status, priority in rows:
+        scope = scope_rollups.get(issue_number)
+        scope_cell = f'<span class="pill {SCOPE_CSS_CLASS.get(scope, "status")}">{esc(scope)}</span>' if scope else '<span class="pill status">unreviewed</span>'
         body_rows.append(
             f'<tr><td><a href="{esc(url)}">#{issue_number}</a></td>'
-            f"<td>{esc(title)}</td><td>{esc(status)}</td><td>{esc(priority)}</td></tr>"
+            f"<td>{esc(title)}</td><td><span class=\"pill status\">{esc(status)}</span></td>"
+            f"<td>{scope_cell}</td><td>{esc(priority)}</td></tr>"
         )
     return f"<table>{header}{''.join(body_rows)}</table>"
 
@@ -183,11 +505,25 @@ def render_related(conn):
 
 def build_html(conn):
     all_use_cases = fetch_use_cases(conn)
-    unreviewed = fetch_by_status(conn, "new")
     unmapped = fetch_unmapped(conn)
     by_theme = fetch_grouped(conn, "themes", "name", "theme_id", "use_case_theme_links", "use_case_id")
     by_wg = fetch_grouped(conn, "working_groups", "slug", "working_group_id", "use_case_working_group_links", "use_case_id")
     candidate_terms = fetch_candidate_taxonomy_terms(conn)
+    sector_distribution = fetch_sector_distribution(conn)
+    theme_distribution = fetch_theme_distribution(conn)
+    wg_distribution = fetch_wg_distribution(conn)
+    scope_rollups = fetch_scope_rollups(conn)
+    # Driven by whether a use case actually has a settled scope verdict, not
+    # by review_status -- a use case moved back to unscored (see
+    # _curation.claim_settled_verdict) keeps whatever status it last had,
+    # so status alone would miss it here. Excludes anything already shown
+    # in the second-review queue above -- those HAVE been reviewed once,
+    # just not settled yet, which is a different thing from untouched.
+    pending_second_look = {issue for issue, _label, _verdict, _reviewer in fetch_flagged_claims(conn)}
+    unreviewed = [
+        row[:3] for row in all_use_cases
+        if row[0] not in scope_rollups and row[0] not in pending_second_look
+    ]
 
     candidate_terms_table = "".join(
         f"<tr><td>{esc(term)}</td><td>{esc(definition)}</td></tr>" for term, definition in candidate_terms
@@ -195,12 +531,16 @@ def build_html(conn):
 
     repo = os.environ.get("GITHUB_REPO", "fg-tida-wg0/use-cases")
     new_issue_url = f"https://github.com/{repo}/issues/new/choose"
+    docs_base = f"https://github.com/{repo}/blob/main/use-case-register/docs"
+    reviewer_workflow_url = f"{docs_base}/reviewer-workflow.md"
+    getting_started_url = f"{docs_base}/getting-started-for-reviewers.md"
 
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>FG-TIDA Use-Case Register</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>{CSS}</style>
 </head>
 <body>
@@ -208,16 +548,58 @@ def build_html(conn):
 <p class="subtitle">Read-only snapshot, rebuilt daily from GitHub Issues + reviewer curation.
 Submit a use case via <a href="{esc(new_issue_url)}">GitHub Issues</a>.</p>
 
-{render_cards(conn)}
+{render_cards(conn, scope_rollups)}
 
 <section>
-<h2>All use cases</h2>
-{render_full_table(all_use_cases)}
+<h2>How a submission gets reviewed</h2>
+<p class="subtitle">Intake stays open to everyone. Scope is judged per claim, not per whole submission --
+full criteria in <a href="{esc(reviewer_workflow_url)}">the reviewer workflow</a>.</p>
+{render_pipeline()}
 </section>
 
 <section>
-<h2>Unreviewed</h2>
+<h2>Scope at a glance</h2>
+<p class="subtitle">Reviewed use cases only -- not-yet-reviewed ones aren't counted in these shares.</p>
+{render_scope_bars(scope_rollups)}
+{render_legend()}
+</section>
+
+<section>
+<h2>Sector, theme and Working Group distribution</h2>
+<p class="subtitle">Sector and primary theme come from submitters' own forms (Section 1 and Section 4);
+Working Group comes from reviewer routing, not self-report. A submission can tick several sectors or
+be routed to a secondary WG, so those don't sum to one whole; primary theme is one per submission, so
+that donut does.</p>
+<div class="distribution-grid">
+<div><h3>By sector</h3>{render_sector_bars(sector_distribution)}</div>
+<div><h3>By primary theme</h3>{render_donut(theme_distribution)}</div>
+</div>
+<h3>By Working Group</h3>
+<p class="subtitle">Bubble size is total use cases tagged (primary + secondary).</p>
+{render_wg_bubbles(wg_distribution)}
+</section>
+
+<section>
+<h2>For reviewers</h2>
+<p class="subtitle">New to reviewing? Start with
+<a href="{esc(getting_started_url)}">Getting Started as a Reviewer</a> --
+plain-language steps and the exact commands. Full technical criteria is in
+<a href="{esc(reviewer_workflow_url)}">reviewer-workflow.md</a>.</p>
+
+<p class="subtitle">A claim can't close as out of scope / not yet actionable until a second, independent reviewer has weighed in -- this is the actual queue to pick up.</p>
+{render_flagged(conn)}
+
+<h3>Worth a closer look first</h3>
+<p class="subtitle">No taxonomy role and no theme ticked on the submitter's own form &mdash; a cheap, deterministic prompt to look closer before reviewing, never an automatic verdict.</p>
+{render_triage_signal(conn)}
+
+<h3>Unreviewed ({len(unreviewed)})</h3>
 {render_use_case_table(unreviewed)}
+</section>
+
+<section>
+<h2>All use cases</h2>
+{render_full_table(all_use_cases, scope_rollups)}
 </section>
 
 <section>

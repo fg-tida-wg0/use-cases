@@ -20,6 +20,18 @@ Examples:
   python scripts/review_use_case.py --issue 12 --add-standards-gap \\
       "No standard for cross-border mandate revocation propagation"
   python scripts/review_use_case.py --issue 12 --related-to 7
+
+  # Per-claim scope review (see docs/reviewer-workflow.md):
+  python scripts/review_use_case.py --issue 72 --claim "mandate check" \\
+      --claim-summary "Does this agent hold an authorized mandate for this use" \\
+      --claim-verdict in --claim-test structural-mechanism \\
+      --claim-reasoning "Grantor/grantee/scope shape, central to the claim" \\
+      --reviewer trisha
+  python scripts/review_use_case.py --issue 13 --claim "hallucinated refund enforcement" \\
+      --second-claim-verdict in --second-reviewer claude \\
+      --second-claim-reasoning "Deterministic system can't hallucinate a policy -- agent-specific"
+  python scripts/review_use_case.py --issue 72 --claim "mandate check" --reveal-claim
+  python scripts/review_use_case.py --list-flagged
 """
 
 import argparse
@@ -79,6 +91,9 @@ def read_current_entry(conn, issue_number):
            WHERE l.use_case_id_a = ? OR l.use_case_id_b = ?
            ORDER BY uc.github_issue_number""",
         (use_case_id, use_case_id, use_case_id)).fetchall()]
+
+    claims = curation.read_claims(conn, use_case_id)
+    entry["claims"] = {c["claim_label"]: c for c in claims} if claims else {}
 
     return entry
 
@@ -185,6 +200,27 @@ def main():
     parser.add_argument("--related-to", type=int, metavar="ISSUE_NUMBER")
     parser.add_argument("--list-unmapped", action="store_true")
     parser.add_argument("--list-unreviewed", action="store_true")
+    parser.add_argument(
+        "--list-flagged", action="store_true",
+        help="claims where a first reviewer called out/not_yet_actionable and a second reviewer hasn't weighed in yet",
+    )
+
+    # Per-claim scope review (see docs/reviewer-workflow.md, "Checking
+    # scope and relevance"). --claim identifies which claim within this
+    # issue the other --claim-*/--second-* flags apply to; a use case with
+    # only one claim can still use this, there's just one claim row.
+    parser.add_argument("--claim", metavar="LABEL", help="short label for the claim being recorded, e.g. 'mandate check'")
+    parser.add_argument("--claim-summary", metavar="TEXT")
+    parser.add_argument("--claim-verdict", choices=sorted(curation.SCOPE_VERDICTS))
+    parser.add_argument("--claim-reasoning", metavar="TEXT")
+    parser.add_argument("--claim-test", choices=sorted(curation.SCOPE_TESTS), help="which test actually settled this claim")
+    parser.add_argument("--second-reviewer", metavar="NAME")
+    parser.add_argument("--second-claim-verdict", choices=sorted(curation.SCOPE_VERDICTS))
+    parser.add_argument("--second-claim-reasoning", metavar="TEXT")
+    parser.add_argument(
+        "--reveal-claim", action="store_true",
+        help="show the auto-classifier's guess for --claim -- refuses until --claim-verdict is already recorded (blind-then-reveal)",
+    )
     args = parser.parse_args()
 
     conn = sqlite3.connect(db_path())
@@ -211,12 +247,48 @@ def main():
             ORDER BY github_issue_number
             """,
         )
-    if args.list_unmapped or args.list_unreviewed:
+    if args.list_flagged:
+        rows = curation.claims_awaiting_second_look(conn)
+        print(f"claims awaiting a second look ({len(rows)}):")
+        for issue_number, claim_label, verdict, reviewer in rows:
+            print(f"  #{issue_number}\t{claim_label!r}\tfirst read: {verdict} (by {reviewer or 'unknown'})")
+
+    if args.list_unmapped or args.list_unreviewed or args.list_flagged:
         conn.close()
         return 0
 
     if args.issue is None:
-        parser.error("--issue is required unless using --list-unmapped/--list-unreviewed")
+        parser.error("--issue is required unless using --list-unmapped/--list-unreviewed/--list-flagged")
+
+    if args.reveal_claim:
+        if not args.claim:
+            parser.error("--reveal-claim requires --claim LABEL")
+        use_case_id = curation.get_use_case_id(conn, args.issue)
+        if use_case_id is None:
+            sys.exit(f"no use case found for issue #{args.issue}")
+        claim_id = curation.get_or_create_claim(conn, use_case_id, args.claim)
+        row = conn.execute(
+            """SELECT reviewer_verdict, auto_verdict, auto_confidence, auto_rationale, auto_matched_wg
+               FROM use_case_claims WHERE id = ?""",
+            (claim_id,),
+        ).fetchone()
+        reviewer_verdict, auto_verdict, auto_confidence, auto_rationale, auto_matched_wg = row
+        if reviewer_verdict is None:
+            sys.exit(
+                f"blind review not recorded yet for claim {args.claim!r} on issue #{args.issue} — "
+                "record your own --claim-verdict first (blind-then-reveal, see reviewer-workflow.md)"
+            )
+        if auto_verdict is None:
+            print(f"no auto-classifier result yet for claim {args.claim!r} on issue #{args.issue} (classify_scope.py hasn't run on it)")
+        else:
+            print(
+                f"auto-classifier guess for claim {args.claim!r} on #{args.issue}: "
+                f"{auto_verdict} (confidence {auto_confidence}, matched WG: {auto_matched_wg or 'none'})\n"
+                f"rationale: {auto_rationale}\n"
+                f"your own read was: {reviewer_verdict}"
+            )
+        conn.close()
+        return 0
 
     use_case_id = curation.get_use_case_id(conn, args.issue)
     if use_case_id is None:
@@ -293,6 +365,36 @@ def main():
     if args.related_to is not None:
         if not curation.apply_related_link(conn, use_case_id, args.related_to):
             sys.exit(f"no use case found for issue #{args.related_to}")
+
+    if args.claim:
+        claim_fields = {}
+        if args.claim_summary is not None:
+            claim_fields["claim_summary"] = args.claim_summary
+        if args.claim_verdict is not None:
+            claim_fields["reviewer_verdict"] = args.claim_verdict
+            claim_fields["reviewer"] = args.reviewer
+            claim_fields["reviewed_at"] = None  # set via SQL default below
+        if args.claim_reasoning is not None:
+            claim_fields["reviewer_reasoning"] = args.claim_reasoning
+        if args.claim_test is not None:
+            claim_fields["settled_by_test"] = args.claim_test
+        if args.second_claim_verdict is not None:
+            if args.claim_verdict is not None:
+                sys.exit("set --claim-verdict and --second-claim-verdict in separate commands — "
+                         "the second review is meant to happen after the first is already saved, not in the same call")
+            claim_fields["second_reviewer_verdict"] = args.second_claim_verdict
+            claim_fields["second_reviewer"] = args.second_reviewer
+        if args.second_claim_reasoning is not None:
+            claim_fields["second_reviewer_reasoning"] = args.second_claim_reasoning
+
+        if claim_fields:
+            claim_id = curation.apply_claim_update(conn, use_case_id, args.claim, claim_fields)
+            if args.claim_verdict is not None:
+                conn.execute("UPDATE use_case_claims SET reviewed_at = datetime('now') WHERE id = ?", (claim_id,))
+            if args.second_claim_verdict is not None:
+                conn.execute("UPDATE use_case_claims SET second_reviewed_at = datetime('now') WHERE id = ?", (claim_id,))
+        elif not args.reveal_claim:
+            parser.error("--claim given with nothing to record — add --claim-verdict, --claim-summary, etc.")
 
     conn.commit()
 

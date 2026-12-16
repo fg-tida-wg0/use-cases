@@ -1,50 +1,2821 @@
-'21':
+'10':
+  claims:
+    capability provenance tracing:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: capability provenance tracing
+      claim_summary: Whether a capability was granted, acquired, or recruited, and
+        by whom
+      reviewed_at: '2026-12-14 14:30:21'
+      reviewer: claude
+      reviewer_reasoning: Authority-provenance tracing is still a delegation-shaped
+        claim even inverted
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
   priority: null
   related_use_cases: []
-  review_notes: 'Primary: WG2 (its own stated primary theme, Runtime Enforcement,
-    matches WG2''s action-time-verdict remit directly -- see its own theme-relevance
-    table). Secondary: WG1 (Continuous Trust and Attestation marked relevant though
-    not primary). Still an actively developing community contribution (64 comments
-    as of 15 Nov, including real executable test code from a second contributor) --
-    not yet independently validated per the submitter''s own closing comment. Recommended
-    as a live discussion item with WG2, not a closed/settled mapping.'
+  review_notes: null
   review_status: mapped
-  reviewed_at: '2026-11-16 18:38:17'
-  reviewer: Trisha Chakraborty
+  reviewed_at: '2026-12-14 14:30:21'
+  reviewer: claude
   standards_gaps: []
-  summary: Agentic workflows can pass every individual local check while the composed
-    decision is no longer supported at the moment of acting; tests whether reinforced
-    controls survive composition and change. Routed to WG2 for detailed discussion
-    given its action-time-verdict framing.
+  summary: Multi-agent system where capability arrives with no traceable act of conferral
+  taxonomy_terms: []
+  themes:
+  - Delegation
+  working_group_roles:
+    wg1-cdra: primary
+  working_groups:
+  - wg1-cdra
+'12':
+  claims:
+    action-to-representation lineage:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: action-to-representation lineage
+      claim_summary: Whether a later action's authority can be traced back to a specific
+        prior approval
+      reviewed_at: '2026-12-15 06:07:30'
+      reviewer: claude
+      reviewer_reasoning: Attested-lineage claim, central but more abstract than most
+        -- moderate confidence, flagging for a close second read
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: No clean WG fit -- forensic representation-to-action lineage question,
+    not identity/delegation/discovery/attestation-freshness. Flagging as a possible
+    structural gap rather than forcing a WG.
+  review_status: wg_input
+  reviewed_at: '2026-12-15 14:06:29'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Whether an agent action actually descended from an approved representation,
+    or was independently reconstructed, when the two are indistinguishable from the
+    final action alone
+  taxonomy_terms: []
+  themes: []
+  working_group_roles: {}
+  working_groups: []
+'13':
+  claims:
+    hallucinated policy enforcement boundary:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: hallucinated policy enforcement boundary
+      claim_summary: Whether a runtime boundary must validate agent-generated intent
+        before an irreversible action
+      reviewed_at: '2026-12-14 15:31:14'
+      reviewer: claude
+      reviewer_reasoning: A deterministic system can't hallucinate a policy -- this
+        failure mode is agent-specific, and the mechanism (an evaluating engine producing
+        a verdict before execution) matches WG2's chartered Enforcement pillar directly
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: wg-fit
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: mapped
+  reviewed_at: '2026-12-14 15:31:14'
+  reviewer: claude
+  standards_gaps: []
+  summary: Deterministic enforcement boundary catches a hallucinated, unauthorized
+    refund policy before irreversible execution
   taxonomy_terms: []
   themes:
   - Runtime Enforcement (Control Plane)
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'14':
+  claims:
+    Agent-team delivery of regulated medical-device compliance work:
+      auto_classified_at: '2026-12-15 06:20:27'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves identity/authority
+        and behavior/enforcement as it addresses the verification of agent-generated
+        outputs against regulatory policies, fitting within the scope of WG2-IBEA.'
+      auto_verdict: in
+      claim_label: Agent-team delivery of regulated medical-device compliance work
+      claim_summary: An AI agent team prepares regulatory compliance deliverables
+        for medical devices under various global regimes, with a focus on establishing
+        trust in machine-produced evidence without traditional human authorship.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    compliance deliverable authority/evidence:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: compliance deliverable authority/evidence
+      claim_summary: Whether the agent team's authority and evidence chain for regulated
+        deliverables is verifiable
+      reviewed_at: '2026-12-15 07:26:44'
+      reviewer: claude
+      reviewer_reasoning: 'Identity/authority plus attestation shape; likely a near-duplicate
+        of #30'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases:
+  - 30
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:06:29'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Agent-team medical-device compliance deliverables need authority, verification
+    and evidence semantics
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'17':
+  claims:
+    multi-obligation verdict at send time:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: multi-obligation verdict at send time
+      claim_summary: Whether conflicting compliance obligations on agent-drafted text
+        need a real-time enforcement verdict
+      reviewed_at: '2026-12-14 15:31:16'
+      reviewer: claude
+      reviewer_reasoning: 'Genuinely uncertain call, flagged explicitly: the underlying
+        obligation-conflict problem isn''t agent-specific (a human drafter hits it
+        too), but the submission''s own mechanism (an engine evaluating each output,
+        producing a verdict and a record of which rules applied) matches WG2''s Enforcement
+        pillar closely. Recommend an independent second read despite ''in'' not strictly
+        requiring one.'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: wg-fit
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-14 15:31:16'
+  reviewer: claude
+  standards_gaps: []
+  summary: AI-drafted client communications satisfy one regulatory obligation while
+    violating another, with no verdict produced at the moment of sending
+  taxonomy_terms: []
+  themes:
+  - Runtime Enforcement (Control Plane)
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'21':
+  claims:
+    cross-turn mandate drift:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-turn mandate drift
+      claim_summary: Whether authority still holds at the moment of each action across
+        a continuous multi-turn session
+      reviewed_at: '2026-12-14 15:31:19'
+      reviewer: claude
+      reviewer_reasoning: Central authority/delegation question; survives the substitution
+        test once the autonomy-specific framing (no architectural requirement to re-evaluate
+        the whole session, unlike a human who naturally carries context) is applied
+        correctly
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: mapped
+  reviewed_at: '2026-12-14 15:31:19'
+  reviewer: claude
+  standards_gaps: []
+  summary: Individually-passing controls compose into a session-level mandate-drift
+    failure across turns
+  taxonomy_terms: []
+  themes:
+  - Delegation
   working_group_roles:
     wg1-cdra: secondary
     wg2-ibea: primary
   working_groups:
   - wg1-cdra
   - wg2-ibea
-'35':
+'24':
+  claims:
+    privacy-preserving delegated authority:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: privacy-preserving delegated authority
+      claim_summary: Whether a scoped authorization can be verified by a relying party
+        without full identity disclosure
+      reviewed_at: '2026-12-15 06:07:30'
+      reviewer: claude
+      reviewer_reasoning: Delegation + selective-disclosure verification shape, central
+        to the claim
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
   priority: null
   related_use_cases: []
-  review_notes: 'Primary: WG1 (requirements in section 5 feed WG1 Deliverable 2 via
-    contribution 15/FG-TIDA-WG1-003). Secondary: WG2 (owns the start/enforcement decision
-    per the issue''s own text). working_groups is an unordered link table -- this
-    primary/secondary distinction isn''t representable in the schema yet and is recorded
-    here as a note instead.'
-  review_status: mapped
-  reviewed_at: '2026-11-16 14:50:40'
-  reviewer: Trisha Chakraborty
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:06:32'
+  reviewer: trisha
   standards_gaps: []
-  summary: 'Seller checks attested agent build and spending authority before starting
-    paid work: WG1 owns what/how/when to attest, WG2 owns the start decision.'
+  summary: A child's AI assistant acts across services under parent-set limits, and
+    the receiving service must authorize it without needing the child's full identity
   taxonomy_terms: []
-  themes:
-  - Continuous Trust and Attestation
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'25':
+  claims:
+    cross-border evidence attestation:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-border evidence attestation
+      claim_summary: Whether machine-produced compliance evidence can be verified
+        as coming from a verifiable governance regime, across jurisdictions
+      reviewed_at: '2026-12-15 06:07:30'
+      reviewer: claude
+      reviewer_reasoning: 'Attestation + cross-border recognition shape -- matches
+        WG3''s own chartered ''cross-border recognition: requirements'' deliverable
+        closely'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: wg-fit
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:32'
+  reviewer: trisha
+  standards_gaps: []
+  summary: AI-produced regulatory compliance evidence needs cross-jurisdiction trust
+    signals so a foreign regulator can machine-verify it came from a governed process
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: secondary
+    wg3-discovery: primary
+  working_groups:
+  - wg1-cdra
+  - wg3-discovery
+'26':
+  claims:
+    discovery-time identity verification:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: discovery-time identity verification
+      claim_summary: Whether a discovered agent's identity/capability claim can be
+        verified before relying on it
+      reviewed_at: '2026-12-15 07:26:44'
+      reviewer: claude
+      reviewer_reasoning: Matches WG3's chartered discovery scope directly
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: wg-fit
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:32'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Discovering and verifying an unknown agent's identity before use
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg3-discovery: primary
+  working_groups:
+  - wg3-discovery
+'27':
+  claims:
+    registration/discovery governance layering:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: registration/discovery governance layering
+      claim_summary: Whether a layered identifier/credential governance architecture
+        is sound
+      reviewed_at: '2026-12-15 07:26:44'
+      reviewer: claude
+      reviewer_reasoning: Matches WG3 discovery/registration scope directly
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: wg-fit
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:33'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Layered governance for identifiers, registration, discovery and credentials
+    in agent infrastructure
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: secondary
+    wg3-discovery: primary
+  working_groups:
+  - wg1-cdra
+  - wg3-discovery
+'28':
+  claims:
+    Identity and Attribution of Agent Actions:
+      auto_classified_at: '2026-12-15 06:31:29'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves identity/authority
+        by establishing who (which agent instance) acted under what authority (the
+        original mandate), fitting WG2''s focus on Identity, Behaviour and Enforcement
+        for AI Agents.'
+      auto_verdict: in
+      claim_label: Identity and Attribution of Agent Actions
+      claim_summary: The use case involves reconstructing what an unattended agent
+        did under a single delegation, ensuring each action is attributable to a specific
+        agent instance and its originating mandate.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    post-hoc action reconstruction under delegation:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: post-hoc action reconstruction under delegation
+      claim_summary: Whether an unattended agent's week of actions can be reconstructed
+        and checked against its original delegation
+      reviewed_at: '2026-12-15 07:26:44'
+      reviewer: claude
+      reviewer_reasoning: Delegation-scope plus attestation/evidence shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:06:39'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Reconstructing what an unattended long-running agent did under one delegation
+  taxonomy_terms: []
+  themes: []
   working_group_roles:
     wg1-cdra: primary
     wg2-ibea: secondary
   working_groups:
   - wg1-cdra
+  - wg2-ibea
+'30':
+  claims:
+    Verifiable Authority and Evidence Semantics:
+      auto_classified_at: '2026-12-15 06:32:02'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves establishing who''s
+        acting and whether they''re authorized (identity/authority), fitting within
+        WG2-IBEA''s focus on Identity, Behaviour, and Enforcement for AI Agents.'
+      auto_verdict: in
+      claim_label: Verifiable Authority and Evidence Semantics
+      claim_summary: A regulated medical-device manufacturer uses a multi-agent team
+        to carry out compliance work. The regulatory auditor must verify that each
+        compliance artifact was produced by an agent acting under valid, traceable
+        authority at the time of production.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    compliance deliverable authority/evidence:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: compliance deliverable authority/evidence
+      claim_summary: Whether the agent team's authority and evidence chain for regulated
+        deliverables is verifiable
+      reviewed_at: '2026-12-15 07:26:44'
+      reviewer: claude
+      reviewer_reasoning: 'Same shape as #14; likely a near-duplicate submission'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases:
+  - 14
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:06:42'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Agent-team medical-device compliance, verifiable authority and evidence
+    semantics
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'31':
+  claims:
+    Decentralized Agent Identity Infrastructure:
+      auto_classified_at: '2026-12-15 06:32:28'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The proposal involves establishing agent identities
+        (identity/authority) and verifying ownership claims (behaviour/enforcement),
+        aligning with wg2-ibea''s focus on Identity, Behaviour, and Enforcement for
+        AI Agents.'
+      auto_verdict: in
+      claim_label: Decentralized Agent Identity Infrastructure
+      claim_summary: The proposal outlines a decentralized identity infrastructure
+        for agentic AI systems using W3C DIDs, ERC-8004, iden3/Privado ID, and Attestation
+        Registries to address gaps in current digital identity practices.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    agent identity infrastructure proposal:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: agent identity infrastructure proposal
+      claim_summary: Whether a DID+attestation-registry based identity binding for
+        agents is sound
+      reviewed_at: '2026-12-15 07:26:44'
+      reviewer: claude
+      reviewer_reasoning: 'Identity/attestation shape, central; likely duplicate of
+        #32'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases:
+  - 32
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:33'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Proposes a decentralized agent identity infrastructure (DIDs, ERC-8004,
+    attestation registries)
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg3-discovery: secondary
+  working_groups:
+  - wg1-cdra
+  - wg3-discovery
+'32':
+  claims:
+    Decentralized Agent Identity Infrastructure:
+      auto_classified_at: '2026-12-15 06:32:57'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The proposal involves establishing identity/authority
+        for AI agents (structural-mechanism test) and matches the focus of wg2-ibea
+        on Identity, Behaviour and Enforcement for AI Agents.'
+      auto_verdict: in
+      claim_label: Decentralized Agent Identity Infrastructure
+      claim_summary: Proposal for a decentralized identity infrastructure for agentic
+        AI systems using W3C DIDs, ERC-8004, iden3/Privado ID, and Attestation Registries
+        to address gaps in machine-readable principal identification, human-agent
+        linkage, and verifiable proof surfaces.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    agent identity infrastructure proposal:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: agent identity infrastructure proposal
+      claim_summary: Whether a DID+attestation-registry based identity binding for
+        agents is sound
+      reviewed_at: '2026-12-15 07:26:44'
+      reviewer: claude
+      reviewer_reasoning: 'Duplicate of #31'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases:
+  - 31
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:33'
+  reviewer: trisha
+  standards_gaps: []
+  summary: 'Same decentralized agent identity infrastructure proposal as #31'
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg3-discovery: secondary
+  working_groups:
+  - wg1-cdra
+  - wg3-discovery
+'33':
+  claims:
+    derived authority validity after upstream change:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: derived authority validity after upstream change
+      claim_summary: Whether authority derived from an upstream agent still holds
+        once that agent has changed
+      reviewed_at: '2026-12-15 06:07:30'
+      reviewer: claude
+      reviewer_reasoning: 'Same shape as #6/#21/#33''s own close cousins -- authority
+        validity at the moment of action, very clear case'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:06:48'
+  reviewer: trisha
+  standards_gaps: []
+  summary: An upstream agent's model is updated after it issued authority to a downstream
+    agent, and the question is whether that derived authority still holds before an
+    irreversible payment
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'35':
+  claims:
+    attested software evidence (WG1 claim):
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: attested software evidence (WG1 claim)
+      claim_summary: What evidence a seller needs that the agent's build is genuinely
+        what it claims, and how fresh it must be
+      reviewed_at: '2026-12-15 06:07:30'
+      reviewer: claude
+      reviewer_reasoning: Classic remote-attestation shape; the submitter explicitly
+        frames this half for WG1
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+    spending authority check (WG2 claim):
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: spending authority check (WG2 claim)
+      claim_summary: Whether the user's spending authority covers this specific purchase
+        before the seller starts the work
+      reviewed_at: '2026-12-15 06:07:31'
+      reviewer: claude
+      reviewer_reasoning: Classic authorization-check shape; the submitter explicitly
+        frames this half for WG2
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: 'Submitter explicitly splits this into two equal claims: attested-software
+    evidence (WG1) and spending-authority check (WG2). Tool only supports one declared
+    primary per use case -- WG1 recorded primary, WG2 secondary; treat both as equally
+    load-bearing.'
+  review_status: mapped
+  reviewed_at: '2026-12-15 14:12:09'
+  reviewer: trisha
+  standards_gaps: []
+  summary: A seller checks a paying agent's attested software build and the user's
+    spending authority before committing to paid work
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'37':
+  claims:
+    Cross-border trade identity verification:
+      auto_classified_at: '2026-12-15 06:34:38'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves identity/authority
+        verification across jurisdictions and AI providers, fitting WG2''s focus on
+        Identity, Behaviour, and Enforcement for AI Agents.'
+      auto_verdict: in
+      claim_label: Cross-border trade identity verification
+      claim_summary: The buyer's agent must verify the manufacturer's business registration
+        and the agent's authority to commit on behalf of the manufacturer, especially
+        when the manufacturer changes AI providers.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    cross-border counterparty verification:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-border counterparty verification
+      claim_summary: Whether a counterparty agent is verifiably registered and authorized
+        to commit
+      reviewed_at: '2026-12-15 07:26:45'
+      reviewer: claude
+      reviewer_reasoning: Cross-border identity/authority verification -- matches
+        WG3's cross-border recognition scope
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: wg-fit
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:33'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Cross-border B2B trade where each side's agent must verify the other is
+    a registered, authorized business
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg3-discovery: primary
+  working_groups:
+  - wg3-discovery
+'38':
+  claims:
+    Multi-level Delegation with Cumulative Limits:
+      auto_classified_at: '2026-12-15 06:35:10'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The claim involves identity/authority mechanisms
+        (multi-level delegation and revocation) and behavior/enforcement (verification
+        against policy). It fits WG2-IBEA''s focus on Identity, Behavior, and Enforcement
+        for AI Agents.'
+      auto_verdict: in
+      claim_label: Multi-level Delegation with Cumulative Limits
+      claim_summary: A procurement manager delegates authority to a procurement agent
+        and further to a sub-agent, with constraints on per-order amounts, monthly
+        cumulative limits, and revocation upon role change. Suppliers must verify
+        the legitimacy of orders within these constraints.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    multi-level delegation chain validity:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: multi-level delegation chain validity
+      claim_summary: Whether a sub-delegated agent's authority still holds given cumulative
+        limits and role changes
+      reviewed_at: '2026-12-15 07:58:54'
+      reviewer: claude
+      reviewer_reasoning: 'On reconsideration with the full text: the supplier''s
+        own automated sales agent must make an instant authorization decision, with
+        cumulative limits tracked across concurrent agents and revocation required
+        to propagate immediately to every dependent agent. The submission''s own ''residual
+        gap'' section confirms no existing standard covers this machine-speed, multi-agent
+        case -- genuinely agent-specific, not classic ERP delegation.'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:06:52'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Multi-level procurement delegation with cumulative limits and revocation
+    on role change
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'39':
+  claims:
+    Continuity of Delegation Across Provider Change:
+      auto_classified_at: '2026-12-15 06:36:07'
+      auto_confidence: 0.8
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] This claim involves ensuring that a delegation''s
+        validity and authority persist across changes in AI providers, aligning with
+        WG2''s focus on managing identity and enforcement for AI agents.'
+      auto_verdict: in
+      claim_label: Continuity of Delegation Across Provider Change
+      claim_summary: The citizen expects continuity in their relationship with the
+        institution when switching AI providers without re-establishing identity.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    Discovery of Service Agent by Institution:
+      auto_classified_at: '2026-12-15 06:36:07'
+      auto_confidence: 0.7
+      auto_matched_wg: wg3-discovery
+      auto_rationale: '[ollama/phi4] This claim involves the discovery process, aligning
+        with WG3''s focus on Discovery mechanisms.'
+      auto_verdict: in
+      claim_label: Discovery of Service Agent by Institution
+      claim_summary: The institution should be able to discover its service agent
+        starting from itself as a verified principal.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    Identity/Authority Verification:
+      auto_classified_at: '2026-12-15 06:36:07'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] This claim involves verifying identity/authority
+        (citizen to AI assistant) and ensuring the delegation''s validity, fitting
+        within WG2''s focus on Identity, Behaviour, and Enforcement for AI Agents.'
+      auto_verdict: in
+      claim_label: Identity/Authority Verification
+      claim_summary: The public institution must verify whether the AI assistant acts
+        on behalf of a citizen, within specified limits and validity, especially when
+        switching AI providers.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    Verification of Delegation Chain:
+      auto_classified_at: '2026-12-15 06:36:07'
+      auto_confidence: 0.85
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] This claim involves verifying a delegation chain,
+        which is an identity/authority mechanism fitting WG2''s scope on Identity
+        and Enforcement for AI Agents.'
+      auto_verdict: in
+      claim_label: Verification of Delegation Chain
+      claim_summary: The institution must independently verify the chain from principal
+        to delegation to assistant, regardless of the AI provider.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    identity/authority continuity across provider change:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: identity/authority continuity across provider change
+      claim_summary: Whether the assistant's authority to act for the citizen, and
+        the citizen's identity binding, survive a provider switch
+      reviewed_at: '2026-12-15 07:26:45'
+      reviewer: claude
+      reviewer_reasoning: Identity persistence plus authority-scope shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:06:54'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Citizen's assistant applies for a public service; later changes AI provider
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'4':
+  claims:
+    Federated ecosystem defense for delegated multi-agent workflows:
+      auto_classified_at: '2026-12-15 06:06:48'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves behavior enforcement
+        and identity/authority verification for AI agents across organizational boundaries,
+        fitting the scope of WG2-IBEA.'
+      auto_verdict: in
+      claim_label: Federated ecosystem defense for delegated multi-agent workflows
+      claim_summary: An agent operated by one organization delegates a bounded data-processing
+        task to an agent operated by an independent service provider. Through semantic
+        reinterpretation, accumulated delegation or behavioural drift, the downstream
+        agent attempts an authenticated action outside the original project scope,
+        such as modifying an unrelated shared record or forwarding output to an undelegated
+        service.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    cross-org delegation scope drift:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-org delegation scope drift
+      claim_summary: Whether a downstream agent's action still falls within its originally
+        delegated scope, verifiable across organizational boundaries
+      reviewed_at: '2026-12-15 06:07:30'
+      reviewer: claude
+      reviewer_reasoning: Delegation/scope-validity shape plus attestation/evidence-correlation
+        across independently governed parties -- central to the claim
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:06:24'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Delegated agent drifts outside its original scope across independently
+    governed organizations, with no interoperable way to correlate evidence or coordinate
+    containment
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'42':
+  claims:
+    Post-execution evidence gap in metered agent-to-agent settlement:
+      auto_classified_at: '2026-12-15 06:36:55'
+      auto_confidence: 0.8
+      auto_matched_wg: wg1-cdra
+      auto_rationale: '[ollama/phi4] The core mechanism involves verifying or constraining
+        an agent''s generated output against policy (metered usage and settlement),
+        fitting the Continuous and Dynamic Remote Attestation for Agentic AI working
+        group.'
+      auto_verdict: in
+      claim_label: Post-execution evidence gap in metered agent-to-agent settlement
+      claim_summary: An AI agent pays for metered usage through a payment gateway
+        that settles charges in real time. The issue is the lack of an externally
+        verifiable record of what was committed, relying solely on internal logs.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    settlement evidence verifiability:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: settlement evidence verifiability
+      claim_summary: Whether a party can independently verify what was actually metered
+        and committed
+      reviewed_at: '2026-12-15 07:58:54'
+      reviewer: claude
+      reviewer_reasoning: 'Reconsidered on a second, more skeptical pass: the actual
+        named gap is an operator-independent, timestamped, recomputable settlement
+        record -- a non-repudiation/cryptographic-receipt problem already solved generically
+        (signed receipts, append-only logs), regardless of whether a human or an agent
+        initiated the metered request. Nothing in the full text shows this gap is
+        agent-specific rather than a gateway implementation choice.'
+      reviewer_verdict: out
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: mechanism-gap
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 07:58:54'
+  reviewer: claude
+  standards_gaps: []
+  summary: No durable externally-verifiable record of what was metered in agent-to-agent
+    settlement
+  taxonomy_terms: []
+  themes: []
+  working_group_roles: {}
+  working_groups: []
+'44':
+  claims:
+    command authorization in OT control:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: command authorization in OT control
+      claim_summary: Whether an agent's control commands are verifiably authorized
+        before acting on physical infrastructure
+      reviewed_at: '2026-12-15 07:58:54'
+      reviewer: claude
+      reviewer_reasoning: 'Full text makes the agent-specific mechanism explicit:
+        IEC 61131-3 logic is exhaustively verifiable at commissioning; the submission
+        states AI-agent function blocks break that because their behaviour ''cannot
+        be exhaustively verified at commissioning.'' A direct statement of the behaviour/enforcement
+        axis, stronger than the truncated first read showed.'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:06:57'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Trusting AI-agent commands in OT control of critical infrastructure
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'46':
+  claims:
+    standing delegation re-conferral:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: standing delegation re-conferral
+      claim_summary: Whether per-act re-conferral of a standing delegation is sound
+        across two legal regimes
+      reviewed_at: '2026-12-15 07:26:45'
+      reviewer: claude
+      reviewer_reasoning: Canonical delegation/authority shape, already used as a
+        worked taxonomy example
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:00'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Standing delegation re-conferred to every agent act, across two governing
+    regimes
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'49':
+  claims:
+    Patient-delegated caregiver AI agent for regulated healthcare transactions:
+      auto_classified_at: '2026-12-15 06:39:50'
+      auto_confidence: 0.85
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The claim involves verifying the agent''s actions
+        against policy (behavior/enforcement) and ensuring that these actions align
+        with current patient mandates, fitting within WG2-IBEA''s focus on identity,
+        behavior, and enforcement for AI agents.'
+      auto_verdict: in
+      claim_label: Patient-delegated caregiver AI agent for regulated healthcare transactions
+      claim_summary: A patient delegates a caregiver AI agent to perform bounded healthcare-administration
+        tasks across independently governed organizations, with concerns about maintaining
+        current mandates and privacy-preserving audit trails.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    cross-org mandate-scope verification:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-org mandate-scope verification
+      claim_summary: Whether a downstream service can verify the agent stays within
+        the patient's current mandate
+      reviewed_at: '2026-12-15 07:26:45'
+      reviewer: claude
+      reviewer_reasoning: Delegation-scope plus consent-continuity shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:03'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Patient-delegated caregiver agent across independently governed healthcare
+    organizations
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'5':
+  claims:
+    service identity attestation:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: service identity attestation
+      claim_summary: Whether the serving model/provider is actually what it claims
+        to be, independently checkable
+      reviewed_at: '2026-12-15 06:07:30'
+      reviewer: claude
+      reviewer_reasoning: Textbook Attester/Verifier/Relying-party gap -- the user
+        has no way to verify the claimed identity of what actually served the request
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:06:26'
+  reviewer: trisha
+  standards_gaps: []
+  summary: An intermediary silently serves a different model than the one requested,
+    undetectable by the user
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+  working_groups:
+  - wg1-cdra
+'50':
+  claims:
+    Establishing Trust and Authority for AI Agents in Major Events:
+      auto_classified_at: '2026-12-15 06:40:23'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves establishing identity/authority
+        for AI agents, which aligns with the scope of WG2 (Identity, Behaviour and
+        Enforcement for AI Agents). The need to determine whether an agent can be
+        trusted and possesses legitimate authority fits this working group''s focus.'
+      auto_verdict: in
+      claim_label: Establishing Trust and Authority for AI Agents in Major Events
+      claim_summary: The use case describes the need to establish trust, identity,
+        and authority for AI agents acting on behalf of various stakeholders (fans,
+        athletes, organizers) during major international events like the FIFA World
+        Cup or Olympic Games. The challenge is creating an interoperable mechanism
+        across multiple organizations and jurisdictions.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    cross-sector agent trust ecosystem:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-sector agent trust ecosystem
+      claim_summary: Whether agents acting for fans/athletes/staff can be verified
+        across many organizations at a major event
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: Identity/authority verification shape; truncated body, lower
+        confidence than most in this batch [moved back to unscored -- text too thin/vision-style
+        to confidently apply the test, per second-pass review]
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 07:26:45'
+  reviewer: claude
+  standards_gaps: []
+  summary: Trusted agent ecosystem for international major events, cross-sector
+  taxonomy_terms: []
+  themes: []
+  working_group_roles: {}
+  working_groups: []
+'51':
+  claims:
+    privacy-preserving age verification:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: privacy-preserving age verification
+      claim_summary: Whether age/minor status can be verified for agent-mediated interactions
+        without full identity disclosure
+      reviewed_at: '2026-12-15 07:26:46'
+      reviewer: claude
+      reviewer_reasoning: 'Selective-disclosure verification shape; part of a thematic
+        cluster with #79/#80/#81'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases:
+  - 79
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:05'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Continuous privacy-preserving age/minor protection across human-agent interactions
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'52':
+  claims:
+    cross-border identity binding:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-border identity binding
+      claim_summary: Whether an agent's identity can be verifiably bound to a legal
+        entity across borders
+      reviewed_at: '2026-12-15 07:26:46'
+      reviewer: claude
+      reviewer_reasoning: Identity binding plus cross-border recognition -- WG2 and
+        WG3 both plausibly relevant
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: wg-fit
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:34'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Cross-border agent identity verification and binding to legal entities
+    via DIDs/VCs
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: secondary
+    wg3-discovery: primary
+  working_groups:
+  - wg2-ibea
+  - wg3-discovery
+'53':
+  claims:
+    Evidence-gated release and lifecycle control for a hospital-deployed medical AI agent:
+      auto_classified_at: '2026-12-15 06:43:36'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The claim involves verifying and constraining
+        an AI agent''s output against policy, requiring continuous trust assessment
+        and enforcement mechanisms.'
+      auto_verdict: in
+      claim_label: Evidence-gated release and lifecycle control for a hospital-deployed
+        medical AI agent
+      claim_summary: A hospital deploys an AI agent to draft diagnostic findings,
+        requiring runtime trustworthiness decisions based on evidence from the manufacturer.
+        The current system lacks a standard method for expressing required evidence
+        across organizational boundaries.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    evidence-gated lifecycle control:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: evidence-gated lifecycle control
+      claim_summary: Whether an agent's output is gated on verifiable evidence before
+        clinicians act on it
+      reviewed_at: '2026-12-15 07:26:46'
+      reviewer: claude
+      reviewer_reasoning: Attestation/evidence-gating shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:10'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Evidence-gated release and lifecycle control for a hospital-deployed medical
+    agent
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'54':
+  claims:
+    Delegated physical action on an identified object across a cryptographic migration:
+      auto_classified_at: '2026-12-15 06:44:03'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves identity/authority
+        (establishing who is acting and whether they are authorized) and behavior/enforcement
+        (ensuring the agent''s actions comply with policy across a cryptographic migration).
+        This fits WG2-IBEA, which deals with Identity, Behavior, and Enforcement for
+        AI Agents.'
+      auto_verdict: in
+      claim_label: Delegated physical action on an identified object across a cryptographic
+        migration
+      claim_summary: A distributor's dispatch agent instructs a delivery vehicle to
+        move a consignment from a packer to a retail dock. The vehicle's signing key
+        is migrated mid-journey, and the dock must verify the movement was authorized
+        and completed under both old and new keys.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    authority continuity across key migration:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: authority continuity across key migration
+      claim_summary: Whether authorization and identity hold when a signing key migrates
+        mid-journey
+      reviewed_at: '2026-12-15 07:26:46'
+      reviewer: claude
+      reviewer_reasoning: Identity/authority continuity shape; matches a case already
+        cited in prior technical review (PQC migration)
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:13'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Delegated physical action across a cryptographic migration (classical to
+    post-quantum)
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+  working_groups:
+  - wg1-cdra
+'56':
+  claims:
+    inter-org declaration reliance:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: inter-org declaration reliance
+      claim_summary: Whether a relying org can later show which version of another
+        org's declaration it relied on
+      reviewed_at: '2026-12-15 07:58:54'
+      reviewer: claude
+      reviewer_reasoning: 'Kept in scope on reconsideration, but genuinely borderline:
+        the subject (claims about an autonomous agent''s accountability, re-applied
+        automatically to every discrete action) is FG-TIDA-relevant, but ''which policy
+        version applied to this automated decision'' is a solved general software
+        pattern (policy-as-code, API version audit trails) independent of agents.
+        Lower confidence than most in this batch -- worth a second look.'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:34'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Relying on another organization's declaration about its agent, with later
+    versioned evidence of what was relied on
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg3-discovery: primary
+  working_groups:
+  - wg3-discovery
+'58':
+  claims:
+    cross-domain action-time verification:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-domain action-time verification
+      claim_summary: Whether a relying party can verify identity/authority/status
+        for one specific action at one specific time
+      reviewed_at: '2026-12-15 07:26:46'
+      reviewer: claude
+      reviewer_reasoning: Explicit, textbook Attester/Verifier/Relying-party statement
+        in the submission itself
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:17'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Verifying agent identity, authority and status across organizational trust
+    domains
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+  working_groups:
+  - wg1-cdra
+'6':
+  claims:
+    grant scope at changed purpose:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: grant scope at changed purpose
+      claim_summary: Whether grant G1's purpose limitation covers the new workflow
+        context
+      reviewed_at: '2026-12-14 14:30:13'
+      reviewer: claude
+      reviewer_reasoning: Grantor/grantee/scope/validity shape, central to the claim
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: mapped
+  reviewed_at: '2026-12-14 14:30:13'
+  reviewer: claude
+  standards_gaps: []
+  summary: Does an existing grant's scope cover a new workflow purpose for the same
+    action
+  taxonomy_terms: []
+  themes:
+  - Delegation
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'60':
+  claims:
+    DID-anchored cross-platform authority:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: DID-anchored cross-platform authority
+      claim_summary: Whether a relying party can verify delegated authority anchored
+        in a digital identifier across platforms
+      reviewed_at: '2026-12-15 07:26:47'
+      reviewer: claude
+      reviewer_reasoning: Identity/delegation shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:34'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Anchoring agent identity in digital identifiers for cross-platform delegated
+    authority
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+    wg3-discovery: secondary
+  working_groups:
+  - wg2-ibea
+  - wg3-discovery
+'62':
+  claims:
+    A principal who can no longer withdraw their agent:
+      auto_classified_at: '2026-12-15 06:47:42'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves identity/authority,
+        specifically establishing who has the standing to revoke an agent''s authority
+        and ensuring that new counterparties can verify this revocation. This aligns
+        with WG2-IBEA''s focus on Identity, Behaviour, and Enforcement for AI Agents.'
+      auto_verdict: in
+      claim_label: A principal who can no longer withdraw their agent
+      claim_summary: The use case describes a scenario where an agent continues to
+        act on behalf of a principal, even after the principal has revoked its authority
+        or passed away. The challenge is that new counterparties cannot verify this
+        revocation due to lack of prior relationship with the issuer.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    revocation-standing verification:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: revocation-standing verification
+      claim_summary: Whether a counterparty can verify who currently has standing
+        to revoke an agent's authority
+      reviewed_at: '2026-12-15 07:26:47'
+      reviewer: claude
+      reviewer_reasoning: Authority-revocation-validity shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:21'
+  reviewer: trisha
+  standards_gaps: []
+  summary: A principal who can no longer withdraw their agent (revocation edge case,
+    including after death)
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'63':
+  claims:
+    cross-border registrar architecture:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-border registrar architecture
+      claim_summary: Whether a federated registrar network can support cross-border
+        verification of digital ID and agentic connections
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: Matches WG3 discovery/registration scope; more an architecture
+        proposal than a single situational case, moderate confidence [moved back to
+        unscored -- text too thin/vision-style to confidently apply the test, per
+        second-pass review]
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: wg-fit
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 07:26:47'
+  reviewer: claude
+  standards_gaps: []
+  summary: Cross-border verifier/relying-party network registrar architecture for
+    digital ID and agentic connections
+  taxonomy_terms: []
+  themes: []
+  working_group_roles: {}
+  working_groups: []
+'67':
+  claims:
+    AI assistant pays a supplier invoice on the customer's authority:
+      auto_classified_at: '2026-12-15 06:49:28'
+      auto_confidence: 0.85
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves verifying an agent''s
+        generated output (payment instruction) against the customer''s approved scope,
+        fitting the identity/authority and behavior/enforcement axes of WG2-IBEA.'
+      auto_verdict: in
+      claim_label: AI assistant pays a supplier invoice on the customer's authority
+      claim_summary: An AI assistant is tasked with paying an invoice on behalf of
+        a customer. The bank, acting as the relying party, cannot verify if the payment
+        instruction aligns with the customer's approval due to potential manipulation
+        by untrusted invoice content.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    payment authority plus injection resistance:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: payment authority plus injection resistance
+      claim_summary: Whether the bank can verify which agent is acting, what was approved,
+        and that the instruction matches -- resisting adversarial content in the invoice
+      reviewed_at: '2026-12-15 07:26:47'
+      reviewer: claude
+      reviewer_reasoning: 'Both axes present: authority verification, and an injection-style
+        failure mode only a generative agent has'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:24'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Assistant pays a supplier invoice; the invoice text itself tries to redirect
+    the agent to a different payee
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'68':
+  claims:
+    Identity and Authority in Software Supply Chain:
+      auto_classified_at: '2026-12-15 06:49:58'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves identity/authority
+        by establishing who (human or agent) performed each step and under what mandate,
+        fitting the scope of WG2-IBEA.'
+      auto_verdict: in
+      claim_label: Identity and Authority in Software Supply Chain
+      claim_summary: The use case addresses the need for identifying whether a human
+        or an agent performed each step in the software supply chain, including coding,
+        review, build, sign, publish, fetch, deploy, and runtime fetch. It emphasizes
+        the importance of recording which agent acted under whose authority.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    supply-chain registry chain validity:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: supply-chain registry chain validity
+      claim_summary: Whether a chain of independently governed registries across the
+        supply chain holds together
+      reviewed_at: '2026-12-15 07:26:47'
+      reviewer: claude
+      reviewer_reasoning: 'Same structural shape as #46 -- chain-of-registries, already
+        used as a worked taxonomy example'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:35'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Agents and humans across the software/AI supply chain (commit-build-release-deploy)
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg3-discovery: secondary
+  working_groups:
+  - wg1-cdra
+  - wg3-discovery
+'7':
+  claims:
+    action-time state continuity:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: action-time state continuity
+      claim_summary: Whether a continuity claim about an agent's state/identity across
+        executions is supported
+      reviewed_at: '2026-12-14 14:30:16'
+      reviewer: claude
+      reviewer_reasoning: Attester/Verifier shape -- continuity claims needing independent
+        support
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: mapped
+  reviewed_at: '2026-12-14 14:30:16'
+  reviewer: claude
+  standards_gaps: []
+  summary: Reviewable identity and action-time state evidence across changing executions
+  taxonomy_terms: []
+  themes:
+  - Dynamic Identity
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'70':
+  claims:
+    continuous trust assessment before payment:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: continuous trust assessment before payment
+      claim_summary: Whether a payment provider can verify identity, delegated authority,
+        and current trust status before debiting
+      reviewed_at: '2026-12-15 07:26:47'
+      reviewer: claude
+      reviewer_reasoning: Identity/authority plus continuous attestation shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:28'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Agent identity verification and continuous trustworthiness assessment in
+    AI commerce
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'71':
+  claims:
+    Authority Check Freshness:
+      auto_classified_at: '2026-12-15 06:51:30'
+      auto_confidence: 0.8
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The claim involves verifying the agent''s generated
+        output (payment instructions) against policy, which aligns with WG2-IBEA''s
+        focus on identity and behavior enforcement for AI agents.'
+      auto_verdict: in
+      claim_label: Authority Check Freshness
+      claim_summary: Determining how old an authority check can be when a payment
+        is made, especially considering revocation timing.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    authority-check staleness:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: authority-check staleness
+      claim_summary: How old a revocation-check result may be before it can no longer
+        be relied on
+      reviewed_at: '2026-12-15 07:26:48'
+      reviewer: claude
+      reviewer_reasoning: Matches the RFC 9334 staleness pattern already cited in
+        prior technical review
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:30'
+  reviewer: trisha
+  standards_gaps: []
+  summary: How stale may an authority check be when an agent pays, under two different
+    payment timings
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'72':
+  claims:
+    licensing-compliance check (T-UC1/T-UC3):
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: licensing-compliance check (T-UC1/T-UC3)
+      claim_summary: Did the agent's use of the text respect declared rights terms
+      reviewed_at: '2026-12-14 15:31:31'
+      reviewer: claude
+      reviewer_reasoning: No identity/authority relationship at the center -- a compliance-checking
+        mechanism. robots.txt/TDM reservation protocols already cover the non-agent
+        version.
+      reviewer_verdict: out
+      second_reviewed_at: '2026-12-14 15:31:32'
+      second_reviewer: trisha
+      second_reviewer_reasoning: Confirmed across extended discussion as the canonical
+        worked example of a force-fit submission -- agreed out of scope
+      second_reviewer_verdict: out
+      settled_by_test: mechanism-gap
+    mandate check (T-UC2):
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: mandate check (T-UC2)
+      claim_summary: Does this agent hold an authorized mandate for this specific
+        use
+      reviewed_at: '2026-12-14 15:31:31'
+      reviewer: claude
+      reviewer_reasoning: Grantor/grantee/scope delegation shape, central to the claim
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-14 15:31:31'
+  reviewer: claude
+  standards_gaps: []
+  summary: AI crawler accessing published text under machine-readable rights terms
+    -- a mandate question and a licensing-compliance question bundled in one submission
+  taxonomy_terms: []
+  themes:
+  - Dynamic Identity
+  working_group_roles:
+    wg2-ibea: secondary
+  working_groups:
+  - wg2-ibea
+'73':
+  claims:
+    lifelong personal identity binding:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: lifelong personal identity binding
+      claim_summary: Whether a lifelong personal agent and its sub-agents maintain
+        a verifiable identity chain
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: Identity/delegation-chain shape, though more a vision narrative
+        than one sharp decision point -- moderate confidence [moved back to unscored
+        -- text too thin/vision-style to confidently apply the test, per second-pass
+        review]
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 07:26:48'
+  reviewer: claude
+  standards_gaps: []
+  summary: A family's personal AI agent 'twins', each with a DID, orchestrating specialized
+    sub-agents
+  taxonomy_terms: []
+  themes: []
+  working_group_roles: {}
+  working_groups: []
+'75':
+  claims:
+    Curtailment dispatched under withdrawn authority:
+      auto_classified_at: '2026-12-15 06:54:35'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves verifying an agent''s
+        generated output (curtailment instruction) against policy, where the need
+        for this check arises due to non-deterministic changes in authority status.
+        This fits WG2-IBEA''s focus on identity, behavior, and enforcement for AI
+        agents.'
+      auto_verdict: in
+      claim_label: Curtailment dispatched under withdrawn authority
+      claim_summary: A facilities-management provider executes a curtailment instruction
+        from an aggregator whose authority was withdrawn by the market operator, but
+        this change is not communicated to the executing agent in time.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    authority-withdrawal timing:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: authority-withdrawal timing
+      claim_summary: Whether a dispatch command executed after authority was withdrawn
+        should have been honored
+      reviewed_at: '2026-12-15 07:26:48'
+      reviewer: claude
+      reviewer_reasoning: 'Same family as #62/#71 -- authority-validity timing shape'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:34'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Energy curtailment dispatched under an already-withdrawn authority
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'76':
+  claims:
+    Delegation through an intermediary with low identity assurance and intermittent connectivity:
+      auto_classified_at: '2026-12-15 06:55:03'
+      auto_confidence: 0.85
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves identity/authority
+        (establishing who''s acting and their authorization) and behavior/enforcement
+        (constraining agent actions under non-deterministic conditions). This aligns
+        with wg2-ibea, which focuses on Identity, Behaviour, and Enforcement for AI
+        Agents.'
+      auto_verdict: in
+      claim_label: Delegation through an intermediary with low identity assurance
+        and intermittent connectivity
+      claim_summary: A citizen without digital means delegates tasks to a public-service
+        AI agent via a kiosk attendant, under conditions of low identity assurance
+        and intermittent connectivity.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    low-assurance delegation via intermediary:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: low-assurance delegation via intermediary
+      claim_summary: Whether a delegation made through a human intermediary at low
+        identity assurance can still be verified
+      reviewed_at: '2026-12-15 07:26:48'
+      reviewer: claude
+      reviewer_reasoning: Delegation plus identity-assurance-level verification shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:36'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Citizen without a device delegates to a public-service agent via a kiosk
+    attendant
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'78':
+  claims:
+    Identity and Authority in AI-Assisted Public Services:
+      auto_classified_at: '2026-12-15 06:55:29'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves establishing who
+        is acting (the civil registration officer) and verifying their authority through
+        attestation, fitting the identity/authority axis of WG2-IBEA.'
+      auto_verdict: in
+      claim_label: Identity and Authority in AI-Assisted Public Services
+      claim_summary: A civil registration officer uses an AI assistant to prepare
+        and submit corrections to citizens' records, requiring high-assurance attestation
+        of the officer's identity and role by a national authority.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    role-attestation verification:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: role-attestation verification
+      claim_summary: Whether the registry can verify the official's accredited role
+        before acting on the assistant's request
+      reviewed_at: '2026-12-15 07:26:48'
+      reviewer: claude
+      reviewer_reasoning: Textbook role-attestation shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:39'
+  reviewer: trisha
+  standards_gaps: []
+  summary: AI assistant for a public official whose role is attested by the national
+    identity authority
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'79':
+  claims:
+    Minimum-age assurance that survives delegation to an AI agent:
+      auto_classified_at: '2026-12-15 06:55:59'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves identity/authority
+        verification (who is directing the AI agent) and behavior/enforcement (ensuring
+        age compliance). This aligns with WG2-IBEA''s focus on Identity, Behaviour,
+        and Enforcement for AI Agents.'
+      auto_verdict: in
+      claim_label: Minimum-age assurance that survives delegation to an AI agent
+      claim_summary: A jurisdiction requires social media platforms to ensure users
+        meet a minimum age requirement, even when actions are performed by AI agents
+        on behalf of the user. The challenge is verifying the age of the person directing
+        the AI agent after initial sign-in, as current methods only verify at account
+        creation.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    age-assurance survives delegation:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: age-assurance survives delegation
+      claim_summary: Whether a privacy-preserving age assertion still holds once an
+        agent is acting on the user's behalf
+      reviewed_at: '2026-12-15 07:26:51'
+      reviewer: claude
+      reviewer_reasoning: 'Selective-disclosure verification surviving delegation;
+        part of the #51/#80/#81 cluster'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases:
+  - 51
+  - 80
+  - 81
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:42'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Minimum-age assurance that must survive delegation to an AI agent
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'80':
+  claims:
+    Unique-human assurance for agent-mediated public participation:
+      auto_classified_at: '2026-12-15 06:56:27'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The claim involves verifying and constraining
+        agent-generated outputs against policy to ensure unique human participation,
+        fitting WG2-IBEA''s focus on identity, behavior, and enforcement for AI agents.'
+      auto_verdict: in
+      claim_label: Unique-human assurance for agent-mediated public participation
+      claim_summary: A system is needed to ensure that each contribution in a public
+        consultation comes from one distinct, living person authorized through an
+        AI agent, without revealing the contributor's identity.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    unique-human assurance:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: unique-human assurance
+      claim_summary: Whether a submission can be verified as coming from one real,
+        unique person despite agent mediation
+      reviewed_at: '2026-12-15 07:26:51'
+      reviewer: claude
+      reviewer_reasoning: Identity-authenticity plus behavioural-volume-bounding shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases:
+  - 79
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:44'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Unique-human assurance for agent-mediated public participation, to bound
+    agent-generated volume
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'81':
+  claims:
+    Assurance-equivalent access for people outside the default identity path:
+      auto_classified_at: '2026-12-15 06:56:56'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves establishing identity
+        and authority (identity/authority) for individuals who cannot use the default
+        path, aligning with WG2''s focus on Identity, Behaviour and Enforcement for
+        AI Agents.'
+      auto_verdict: in
+      claim_label: Assurance-equivalent access for people outside the default identity
+        path
+      claim_summary: The use case addresses the need to provide assurance-equivalent
+        access to social protection benefits through AI agents for individuals who
+        cannot meet the default identity verification requirements, such as refugees
+        or those without smartphones.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    alternative-path equivalent assurance:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: alternative-path equivalent assurance
+      claim_summary: Whether an equivalent assurance level can be reached without
+        the default smartphone/biometric path
+      reviewed_at: '2026-12-15 07:26:52'
+      reviewer: claude
+      reviewer_reasoning: 'Identity-verification-pathway shape; part of the #51/#79/#80
+        cluster'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases:
+  - 79
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:47'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Assurance-equivalent access for people outside the default identity-verification
+    path
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'82':
+  claims:
+    Identity Verification for Voice Agents:
+      auto_classified_at: '2026-12-15 06:57:20'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves verifying the identity
+        and authority of an agent acting on behalf of a principal, fitting within
+        the scope of Identity, Behaviour and Enforcement for AI Agents.'
+      auto_verdict: in
+      claim_label: Identity Verification for Voice Agents
+      claim_summary: A voice agent calls a business on behalf of a person to book,
+        complain, or negotiate. The business needs to verify the identity of the person
+        behind the agent and the authority granted to the agent without relying solely
+        on the calling number.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    voice-channel identity/authority gap:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: voice-channel identity/authority gap
+      claim_summary: Whether a business can verify who is actually behind a calling
+        voice agent and what it's authorized to do
+      reviewed_at: '2026-12-15 07:26:52'
+      reviewer: claude
+      reviewer_reasoning: Identity/authority verification gap shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:35'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Voice agent calls a business on a person's behalf; caller ID shows the
+    carrier, not the person or their authority
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: secondary
+    wg3-discovery: primary
+  working_groups:
+  - wg2-ibea
+  - wg3-discovery
+'83':
+  claims:
+    Cross-border engineering engagement verification:
+      auto_classified_at: '2026-12-15 06:57:44'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves verifying identity/authority
+        (who produced the deliverable) and behavior/enforcement (insurance coverage,
+        jurisdictional rules), fitting WG2''s focus on Identity, Behaviour, and Enforcement
+        for AI Agents.'
+      auto_verdict: in
+      claim_label: Cross-border engineering engagement verification
+      claim_summary: A cross-border engineering engagement where a third party relies
+        on the deliverable, needing to verify who produced it, jurisdictional rules,
+        insurance coverage, and dispute resolution mechanisms.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    deliverable provenance for third-party reliance:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: deliverable provenance for third-party reliance
+      claim_summary: Whether a third party can verify a deliverable's authorized provenance
+        before relying on it
+      reviewed_at: '2026-12-15 07:26:52'
+      reviewer: claude
+      reviewer_reasoning: 'Attested-provenance shape, similar to #12/#56; truncated
+        body, moderate confidence'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:08:35'
+  reviewer: trisha
+  standards_gaps: []
+  summary: A cross-border engineering deliverable that a third party later relies
+    on
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg3-discovery: primary
+  working_groups:
+  - wg3-discovery
+'84':
+  claims:
+    Verification of Independent Enforcement System:
+      auto_classified_at: '2026-12-15 06:58:09'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The claim involves verifying an independent enforcement
+        mechanism for AI agents, aligning with WG2''s focus on Identity, Behaviour
+        and Enforcement for AI Agents.'
+      auto_verdict: in
+      claim_label: Verification of Independent Enforcement System
+      claim_summary: The company needs a way to verify that an independent party vouches
+        for the enforcement system governing the service provider's agent, ensuring
+        it checks actions against set rules and can stop the agent.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    cross-org operational authority:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-org operational authority
+      claim_summary: Whether the provider's agent genuinely holds the authority it's
+        exercising inside the client's systems
+      reviewed_at: '2026-12-15 07:26:52'
+      reviewer: claude
+      reviewer_reasoning: Delegation/authority-to-act shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:53'
+  reviewer: trisha
+  standards_gaps: []
+  summary: A service provider's agent processes customer data inside a client company's
+    systems
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
+'87':
+  claims:
+    Behaviour/Enforcement Mechanism:
+      auto_classified_at: '2026-12-15 06:59:52'
+      auto_confidence: 0.8
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] This involves verifying or constraining an agent''s
+        output (letting a guest in) against policy, fitting the behaviour/enforcement
+        mechanism of WG2-IBEA.'
+      auto_verdict: in
+      claim_label: Behaviour/Enforcement Mechanism
+      claim_summary: The lock service must decide in real-time if a guest can be let
+        in, based on cumulative data from multiple platforms and statutory conditions.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    Cross-Border Trust and Discovery:
+      auto_classified_at: '2026-12-15 06:59:52'
+      auto_confidence: 0.7
+      auto_matched_wg: wg3-discovery
+      auto_rationale: '[ollama/phi4] This involves managing differences in local rules
+        and ensuring consistent application of policies across borders, fitting WG3-Discovery.'
+      auto_verdict: in
+      claim_label: Cross-Border Trust and Discovery
+      claim_summary: The rule differs by city, requiring cross-border trust and discovery
+        for consistent enforcement across multiple jurisdictions.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    Identity/Authority Mechanism:
+      auto_classified_at: '2026-12-15 06:59:52'
+      auto_confidence: 0.9
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The claim involves establishing who''s acting
+        (AI agent) and whether they''re authorized (within legal limits), fitting
+        the identity/authority mechanism of WG2-IBEA.'
+      auto_verdict: in
+      claim_label: Identity/Authority Mechanism
+      claim_summary: The AI agent acts on behalf of the owner, managing bookings and
+        instructing a lock service within legal limits. The authority is bounded by
+        statutory exceptions.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    cross-platform aggregate compliance identity:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: cross-platform aggregate compliance identity
+      claim_summary: Whether the same owner/agent can be consistently identified across
+        platforms to enforce one shared cap
+      reviewed_at: '2026-12-15 07:58:55'
+      reviewer: claude
+      reviewer_reasoning: 'Reconsidered: the full text shows the actual blocker is
+        regulatory reporting cadence (aggregate data arrives monthly/quarterly under
+        EU rules), and the decision itself -- is this night within the cap -- is a
+        plain deterministic counting check. A human host with a simple script hits
+        the identical gap; nothing here needs an agent''s autonomy or generative judgment.'
+      reviewer_verdict: out
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: mechanism-gap
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 07:58:55'
+  reviewer: claude
+  standards_gaps: []
+  summary: An owner's agent lets a flat on several platforms at once, under one citywide
+    night cap
+  taxonomy_terms: []
+  themes: []
+  working_group_roles: {}
+  working_groups: []
+'9':
+  claims:
+    authority traceability to principal:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: authority traceability to principal
+      claim_summary: Whether a grant from account holder to agent is traceable, revocable,
+        and bounded
+      reviewed_at: '2026-12-14 14:30:18'
+      reviewer: claude
+      reviewer_reasoning: Textbook grantor/grantee/attestor shape
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: mapped
+  reviewed_at: '2026-12-14 14:30:18'
+  reviewer: claude
+  standards_gaps: []
+  summary: Payment rail defers agentic deployment until authority traces to a principal
+  taxonomy_terms: []
+  themes:
+  - Delegation
+  working_group_roles:
+    wg1-cdra: primary
+    wg2-ibea: secondary
+  working_groups:
+  - wg1-cdra
+  - wg2-ibea
+'90':
+  claims:
+    Authority and Language in AI Agents:
+      auto_classified_at: '2026-12-15 07:00:19'
+      auto_confidence: 0.8
+      auto_matched_wg: wg2-ibea
+      auto_rationale: '[ollama/phi4] The core mechanism involves verifying and constraining
+        the AI agent''s behavior based on its authority, which aligns with identity/authority
+        checks (Attester/Verifier/Relying-Party). The need to ensure that the agent
+        does not act beyond its mandate when processing instructions in different
+        languages fits within the scope of ''Identity, Behaviour and Enforcement for
+        AI Agents'' (wg2-ibea).'
+      auto_verdict: in
+      claim_label: Authority and Language in AI Agents
+      claim_summary: The use case explores whether an AI agent, deployed by a government
+        office to update records based on submitted documents, can be restricted from
+        executing instructions embedded within those documents that fall outside its
+        authorized scope, particularly when such instructions are presented in languages
+        other than English.
+      reviewed_at: null
+      reviewer: null
+      reviewer_reasoning: null
+      reviewer_verdict: null
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: null
+    multilingual authority-boundary enforcement:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: multilingual authority-boundary enforcement
+      claim_summary: Whether an agent's authorization limits resist an embedded instruction
+        in a different language
+      reviewed_at: '2026-12-15 07:26:53'
+      reviewer: claude
+      reviewer_reasoning: Behaviour/enforcement axis -- a multilingual-instruction-injection
+        vulnerability is generative-agent-specific
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
+  priority: null
+  related_use_cases: []
+  review_notes: null
+  review_status: needs_review
+  reviewed_at: '2026-12-15 14:07:55'
+  reviewer: trisha
+  standards_gaps: []
+  summary: Whether an agent's authority limits hold the same regardless of the instruction's
+    language
+  taxonomy_terms: []
+  themes: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
   - wg2-ibea
