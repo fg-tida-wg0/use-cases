@@ -98,6 +98,12 @@ a { color: var(--gold); }
 .bubble { border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff;
   font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 1.3rem; flex-shrink: 0; }
 .bubble-label { text-align: center; font-size: 0.85rem; font-weight: 600; }
+.chip-group { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 1.2rem 0; }
+.chip { display: inline-block; background: #fff; border: 1px solid var(--line); border-radius: 100px;
+  padding: 0.15rem 0.7rem; font-size: 0.8rem; font-weight: 600; color: var(--navy); text-decoration: none; }
+.chip:hover { background: var(--gold-soft); border-color: var(--gold); }
+details.legend-toggle summary { cursor: pointer; font-weight: 600; color: var(--navy-soft); margin: 1rem 0 0.5rem 0; }
+details.legend-toggle summary:hover { color: var(--navy); }
 """
 
 
@@ -431,6 +437,20 @@ def render_triage_signal(conn):
     return f"<ul>{items}</ul>"
 
 
+def render_chip_list(rows):
+    """Compact issue-number badges instead of a full-title list -- the
+    titles are already readable in the 'All use cases' table, so repeating
+    them here just adds text without adding information. The full title
+    still rides along as a hover tooltip."""
+    if not rows:
+        return '<p class="empty">None.</p>'
+    chips = "".join(
+        f'<a class="chip" href="{esc(url)}" title="{esc(title)}">#{issue_number}</a>'
+        for issue_number, title, url, *_rest in rows
+    )
+    return f'<div class="chip-group">{chips}</div>'
+
+
 def render_use_case_table(rows, columns=("Issue", "Title")):
     if not rows:
         return '<p class="empty">None.</p>'
@@ -469,11 +489,7 @@ def render_grouped(grouped):
         return '<p class="empty">None.</p>'
     sections = []
     for name, use_cases in grouped.items():
-        items = "".join(
-            f'<li><a href="{esc(u)}">#{n}</a> {esc(t)}</li>'
-            for n, t, u in use_cases
-        )
-        sections.append(f"<h3>{esc(name)} ({len(use_cases)})</h3><ul>{items}</ul>")
+        sections.append(f"<h3>{esc(name)} ({len(use_cases)})</h3>{render_chip_list(use_cases)}")
     return "".join(sections)
 
 
@@ -561,7 +577,9 @@ full criteria in <a href="{esc(reviewer_workflow_url)}">the reviewer workflow</a
 <h2>Scope at a glance</h2>
 <p class="subtitle">Reviewed use cases only -- not-yet-reviewed ones aren't counted in these shares.</p>
 {render_scope_bars(scope_rollups)}
+<details class="legend-toggle"><summary>What do these labels mean?</summary>
 {render_legend()}
+</details>
 </section>
 
 <section>
@@ -604,16 +622,19 @@ plain-language steps and the exact commands. Full technical criteria is in
 
 <section>
 <h2>Unmapped (no theme or working group yet)</h2>
-{render_use_case_table(unmapped)}
+<p class="subtitle">Same use cases as the table above, filtered to this one condition -- hover a chip for its title.</p>
+{render_chip_list(unmapped)}
 </section>
 
 <section>
 <h2>By theme</h2>
+<p class="subtitle">Hover a chip for its title; click through to the issue.</p>
 {render_grouped(by_theme)}
 </section>
 
 <section>
 <h2>By working group</h2>
+<p class="subtitle">Hover a chip for its title; click through to the issue.</p>
 {render_grouped(by_wg)}
 </section>
 
