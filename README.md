@@ -67,6 +67,9 @@ its links pointed at the wrong GitHub org, so it's gone rather than fixed
 in place). Browse [open use-case issues](https://github.com/fg-tida-wg0/use-cases/issues?q=is%3Aissue+label%3Ause-case)
 directly if you don't have the dashboard link yet.
 
+| 20 | Contextual trust under recursive human–agent escalation | International IT pre-standardization and collaborative software engineering | Individual expert contribution — Iván Abril Palma, The Integral Management Society / Tegrity.AI | Dynamic Identity | [#20](https://github.com/FG-TIDA/use-cases/issues/20) |
+| 21 | When the controls work but the system fails — six failure scenarios and three implementation walkthroughs | Cross-sector | The Integral Management Society / Tegrity.AI | Runtime Enforcement (Control Plane) | [#21](https://github.com/FG-TIDA/use-cases/issues/21) |
+
 ## Contributing
 
 - Create a [new issue](https://github.com/fg-tida-wg0/use-cases/issues/new/choose)
