@@ -10,7 +10,7 @@
       claim_summary: Whether a capability was granted, acquired, or recruited, and
         by whom
       reviewed_at: '2026-12-14 14:30:21'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Authority-provenance tracing is still a delegation-shaped
         claim even inverted
       reviewer_verdict: in
@@ -24,7 +24,7 @@
   review_notes: null
   review_status: mapped
   reviewed_at: '2026-12-14 14:30:21'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: Multi-agent system where capability arrives with no traceable act of conferral
   taxonomy_terms: []
@@ -46,7 +46,7 @@
       claim_summary: Whether a later action's authority can be traced back to a specific
         prior approval
       reviewed_at: '2026-12-15 06:07:30'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Attested-lineage claim, central but more abstract than most
         -- moderate confidence, flagging for a close second read
       reviewer_verdict: in
@@ -83,7 +83,7 @@
       claim_summary: Whether a runtime boundary must validate agent-generated intent
         before an irreversible action
       reviewed_at: '2026-12-14 15:31:14'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: A deterministic system can't hallucinate a policy -- this
         failure mode is agent-specific, and the mechanism (an evaluating engine producing
         a verdict before execution) matches WG2's chartered Enforcement pillar directly
@@ -98,7 +98,7 @@
   review_notes: null
   review_status: mapped
   reviewed_at: '2026-12-14 15:31:14'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: Deterministic enforcement boundary catches a hallucinated, unauthorized
     refund policy before irreversible execution
@@ -142,7 +142,7 @@
       claim_summary: Whether the agent team's authority and evidence chain for regulated
         deliverables is verifiable
       reviewed_at: '2026-12-15 07:26:44'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Identity/authority plus attestation shape; likely a near-duplicate
         of #30'
       reviewer_verdict: in
@@ -181,7 +181,7 @@
       claim_summary: Whether conflicting compliance obligations on agent-drafted text
         need a real-time enforcement verdict
       reviewed_at: '2026-12-14 15:31:16'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Genuinely uncertain call, flagged explicitly: the underlying
         obligation-conflict problem isn''t agent-specific (a human drafter hits it
         too), but the submission''s own mechanism (an engine evaluating each output,
@@ -199,7 +199,7 @@
   review_notes: null
   review_status: needs_review
   reviewed_at: '2026-12-14 15:31:16'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: AI-drafted client communications satisfy one regulatory obligation while
     violating another, with no verdict produced at the moment of sending
@@ -222,7 +222,7 @@
       claim_summary: Whether authority still holds at the moment of each action across
         a continuous multi-turn session
       reviewed_at: '2026-12-14 15:31:19'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Central authority/delegation question; survives the substitution
         test once the autonomy-specific framing (no architectural requirement to re-evaluate
         the whole session, unlike a human who naturally carries context) is applied
@@ -238,7 +238,7 @@
   review_notes: null
   review_status: mapped
   reviewed_at: '2026-12-14 15:31:19'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: Individually-passing controls compose into a session-level mandate-drift
     failure across turns
@@ -263,7 +263,7 @@
       claim_summary: Whether a scoped authorization can be verified by a relying party
         without full identity disclosure
       reviewed_at: '2026-12-15 06:07:30'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Delegation + selective-disclosure verification shape, central
         to the claim
       reviewer_verdict: in
@@ -299,7 +299,7 @@
       claim_summary: Whether machine-produced compliance evidence can be verified
         as coming from a verifiable governance regime, across jurisdictions
       reviewed_at: '2026-12-15 06:07:30'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Attestation + cross-border recognition shape -- matches
         WG3''s own chartered ''cross-border recognition: requirements'' deliverable
         closely'
@@ -338,7 +338,7 @@
       claim_summary: Whether a discovered agent's identity/capability claim can be
         verified before relying on it
       reviewed_at: '2026-12-15 07:26:44'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Matches WG3's chartered discovery scope directly
       reviewer_verdict: in
       second_reviewed_at: null
@@ -372,7 +372,7 @@
       claim_summary: Whether a layered identifier/credential governance architecture
         is sound
       reviewed_at: '2026-12-15 07:26:44'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Matches WG3 discovery/registration scope directly
       reviewer_verdict: in
       second_reviewed_at: null
@@ -431,7 +431,7 @@
       claim_summary: Whether an unattended agent's week of actions can be reconstructed
         and checked against its original delegation
       reviewed_at: '2026-12-15 07:26:44'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Delegation-scope plus attestation/evidence shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -489,7 +489,7 @@
       claim_summary: Whether the agent team's authority and evidence chain for regulated
         deliverables is verifiable
       reviewed_at: '2026-12-15 07:26:44'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Same shape as #14; likely a near-duplicate submission'
       reviewer_verdict: in
       second_reviewed_at: null
@@ -549,7 +549,7 @@
       claim_summary: Whether a DID+attestation-registry based identity binding for
         agents is sound
       reviewed_at: '2026-12-15 07:26:44'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Identity/attestation shape, central; likely duplicate of
         #32'
       reviewer_verdict: in
@@ -610,7 +610,7 @@
       claim_summary: Whether a DID+attestation-registry based identity binding for
         agents is sound
       reviewed_at: '2026-12-15 07:26:44'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Duplicate of #31'
       reviewer_verdict: in
       second_reviewed_at: null
@@ -647,7 +647,7 @@
       claim_summary: Whether authority derived from an upstream agent still holds
         once that agent has changed
       reviewed_at: '2026-12-15 06:07:30'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Same shape as #6/#21/#33''s own close cousins -- authority
         validity at the moment of action, very clear case'
       reviewer_verdict: in
@@ -684,7 +684,7 @@
       claim_summary: What evidence a seller needs that the agent's build is genuinely
         what it claims, and how fresh it must be
       reviewed_at: '2026-12-15 06:07:30'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Classic remote-attestation shape; the submitter explicitly
         frames this half for WG1
       reviewer_verdict: in
@@ -703,7 +703,7 @@
       claim_summary: Whether the user's spending authority covers this specific purchase
         before the seller starts the work
       reviewed_at: '2026-12-15 06:07:31'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Classic authorization-check shape; the submitter explicitly
         frames this half for WG2
       reviewer_verdict: in
@@ -765,7 +765,7 @@
       claim_summary: Whether a counterparty agent is verifiably registered and authorized
         to commit
       reviewed_at: '2026-12-15 07:26:45'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Cross-border identity/authority verification -- matches
         WG3's cross-border recognition scope
       reviewer_verdict: in
@@ -824,7 +824,7 @@
       claim_summary: Whether a sub-delegated agent's authority still holds given cumulative
         limits and role changes
       reviewed_at: '2026-12-15 07:58:54'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'On reconsideration with the full text: the supplier''s
         own automated sales agent must make an instant authorization decision, with
         cumulative limits tracked across concurrent agents and revocation required
@@ -944,7 +944,7 @@
       claim_summary: Whether the assistant's authority to act for the citizen, and
         the citizen's identity binding, survive a provider switch
       reviewed_at: '2026-12-15 07:26:45'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Identity persistence plus authority-scope shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -1002,7 +1002,7 @@
       claim_summary: Whether a downstream agent's action still falls within its originally
         delegated scope, verifiable across organizational boundaries
       reviewed_at: '2026-12-15 06:07:30'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Delegation/scope-validity shape plus attestation/evidence-correlation
         across independently governed parties -- central to the claim
       reviewer_verdict: in
@@ -1061,7 +1061,7 @@
       claim_summary: Whether a party can independently verify what was actually metered
         and committed
       reviewed_at: '2026-12-15 07:58:54'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Reconsidered on a second, more skeptical pass: the actual
         named gap is an operator-independent, timestamped, recomputable settlement
         record -- a non-repudiation/cryptographic-receipt problem already solved generically
@@ -1079,7 +1079,7 @@
   review_notes: null
   review_status: needs_review
   reviewed_at: '2026-12-15 07:58:54'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: No durable externally-verifiable record of what was metered in agent-to-agent
     settlement
@@ -1099,7 +1099,7 @@
       claim_summary: Whether an agent's control commands are verifiably authorized
         before acting on physical infrastructure
       reviewed_at: '2026-12-15 07:58:54'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Full text makes the agent-specific mechanism explicit:
         IEC 61131-3 logic is exhaustively verifiable at commissioning; the submission
         states AI-agent function blocks break that because their behaviour ''cannot
@@ -1139,7 +1139,7 @@
       claim_summary: Whether per-act re-conferral of a standing delegation is sound
         across two legal regimes
       reviewed_at: '2026-12-15 07:26:45'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Canonical delegation/authority shape, already used as a
         worked taxonomy example
       reviewer_verdict: in
@@ -1197,7 +1197,7 @@
       claim_summary: Whether a downstream service can verify the agent stays within
         the patient's current mandate
       reviewed_at: '2026-12-15 07:26:45'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Delegation-scope plus consent-continuity shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -1232,7 +1232,7 @@
       claim_summary: Whether the serving model/provider is actually what it claims
         to be, independently checkable
       reviewed_at: '2026-12-15 06:07:30'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Textbook Attester/Verifier/Relying-party gap -- the user
         has no way to verify the claimed identity of what actually served the request
       reviewer_verdict: in
@@ -1307,7 +1307,7 @@
   review_notes: null
   review_status: needs_review
   reviewed_at: '2026-12-15 07:26:45'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: Trusted agent ecosystem for international major events, cross-sector
   taxonomy_terms: []
@@ -1326,7 +1326,7 @@
       claim_summary: Whether age/minor status can be verified for agent-mediated interactions
         without full identity disclosure
       reviewed_at: '2026-12-15 07:26:46'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Selective-disclosure verification shape; part of a thematic
         cluster with #79/#80/#81'
       reviewer_verdict: in
@@ -1364,7 +1364,7 @@
       claim_summary: Whether an agent's identity can be verifiably bound to a legal
         entity across borders
       reviewed_at: '2026-12-15 07:26:46'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Identity binding plus cross-border recognition -- WG2 and
         WG3 both plausibly relevant
       reviewer_verdict: in
@@ -1425,7 +1425,7 @@
       claim_summary: Whether an agent's output is gated on verifiable evidence before
         clinicians act on it
       reviewed_at: '2026-12-15 07:26:46'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Attestation/evidence-gating shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -1485,7 +1485,7 @@
       claim_summary: Whether authorization and identity hold when a signing key migrates
         mid-journey
       reviewed_at: '2026-12-15 07:26:46'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Identity/authority continuity shape; matches a case already
         cited in prior technical review (PQC migration)
       reviewer_verdict: in
@@ -1521,7 +1521,7 @@
       claim_summary: Whether a relying org can later show which version of another
         org's declaration it relied on
       reviewed_at: '2026-12-15 07:58:54'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Kept in scope on reconsideration, but genuinely borderline:
         the subject (claims about an autonomous agent''s accountability, re-applied
         automatically to every discrete action) is FG-TIDA-relevant, but ''which policy
@@ -1561,7 +1561,7 @@
       claim_summary: Whether a relying party can verify identity/authority/status
         for one specific action at one specific time
       reviewed_at: '2026-12-15 07:26:46'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Explicit, textbook Attester/Verifier/Relying-party statement
         in the submission itself
       reviewer_verdict: in
@@ -1597,7 +1597,7 @@
       claim_summary: Whether grant G1's purpose limitation covers the new workflow
         context
       reviewed_at: '2026-12-14 14:30:13'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Grantor/grantee/scope/validity shape, central to the claim
       reviewer_verdict: in
       second_reviewed_at: null
@@ -1610,7 +1610,7 @@
   review_notes: null
   review_status: mapped
   reviewed_at: '2026-12-14 14:30:13'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: Does an existing grant's scope cover a new workflow purpose for the same
     action
@@ -1633,7 +1633,7 @@
       claim_summary: Whether a relying party can verify delegated authority anchored
         in a digital identifier across platforms
       reviewed_at: '2026-12-15 07:26:47'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Identity/delegation shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -1693,7 +1693,7 @@
       claim_summary: Whether a counterparty can verify who currently has standing
         to revoke an agent's authority
       reviewed_at: '2026-12-15 07:26:47'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Authority-revocation-validity shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -1746,7 +1746,7 @@
   review_notes: null
   review_status: needs_review
   reviewed_at: '2026-12-15 07:26:47'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: Cross-border verifier/relying-party network registrar architecture for
     digital ID and agentic connections
@@ -1788,7 +1788,7 @@
       claim_summary: Whether the bank can verify which agent is acting, what was approved,
         and that the instruction matches -- resisting adversarial content in the invoice
       reviewed_at: '2026-12-15 07:26:47'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Both axes present: authority verification, and an injection-style
         failure mode only a generative agent has'
       reviewer_verdict: in
@@ -1846,7 +1846,7 @@
       claim_summary: Whether a chain of independently governed registries across the
         supply chain holds together
       reviewed_at: '2026-12-15 07:26:47'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Same structural shape as #46 -- chain-of-registries, already
         used as a worked taxonomy example'
       reviewer_verdict: in
@@ -1883,7 +1883,7 @@
       claim_summary: Whether a continuity claim about an agent's state/identity across
         executions is supported
       reviewed_at: '2026-12-14 14:30:16'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Attester/Verifier shape -- continuity claims needing independent
         support
       reviewer_verdict: in
@@ -1897,7 +1897,7 @@
   review_notes: null
   review_status: mapped
   reviewed_at: '2026-12-14 14:30:16'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: Reviewable identity and action-time state evidence across changing executions
   taxonomy_terms: []
@@ -1921,7 +1921,7 @@
       claim_summary: Whether a payment provider can verify identity, delegated authority,
         and current trust status before debiting
       reviewed_at: '2026-12-15 07:26:47'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Identity/authority plus continuous attestation shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -1978,7 +1978,7 @@
       claim_summary: How old a revocation-check result may be before it can no longer
         be relied on
       reviewed_at: '2026-12-15 07:26:48'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Matches the RFC 9334 staleness pattern already cited in
         prior technical review
       reviewer_verdict: in
@@ -2015,7 +2015,7 @@
       claim_label: licensing-compliance check (T-UC1/T-UC3)
       claim_summary: Did the agent's use of the text respect declared rights terms
       reviewed_at: '2026-12-14 15:31:31'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: No identity/authority relationship at the center -- a compliance-checking
         mechanism. robots.txt/TDM reservation protocols already cover the non-agent
         version.
@@ -2036,7 +2036,7 @@
       claim_summary: Does this agent hold an authorized mandate for this specific
         use
       reviewed_at: '2026-12-14 15:31:31'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Grantor/grantee/scope delegation shape, central to the claim
       reviewer_verdict: in
       second_reviewed_at: null
@@ -2049,7 +2049,7 @@
   review_notes: null
   review_status: needs_review
   reviewed_at: '2026-12-14 15:31:31'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: AI crawler accessing published text under machine-readable rights terms
     -- a mandate question and a licensing-compliance question bundled in one submission
@@ -2088,7 +2088,7 @@
   review_notes: null
   review_status: needs_review
   reviewed_at: '2026-12-15 07:26:48'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: A family's personal AI agent 'twins', each with a DID, orchestrating specialized
     sub-agents
@@ -2131,7 +2131,7 @@
       claim_summary: Whether a dispatch command executed after authority was withdrawn
         should have been honored
       reviewed_at: '2026-12-15 07:26:48'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Same family as #62/#71 -- authority-validity timing shape'
       reviewer_verdict: in
       second_reviewed_at: null
@@ -2191,7 +2191,7 @@
       claim_summary: Whether a delegation made through a human intermediary at low
         identity assurance can still be verified
       reviewed_at: '2026-12-15 07:26:48'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Delegation plus identity-assurance-level verification shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -2247,7 +2247,7 @@
       claim_summary: Whether the registry can verify the official's accredited role
         before acting on the assistant's request
       reviewed_at: '2026-12-15 07:26:48'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Textbook role-attestation shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -2306,7 +2306,7 @@
       claim_summary: Whether a privacy-preserving age assertion still holds once an
         agent is acting on the user's behalf
       reviewed_at: '2026-12-15 07:26:51'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Selective-disclosure verification surviving delegation;
         part of the #51/#80/#81 cluster'
       reviewer_verdict: in
@@ -2365,7 +2365,7 @@
       claim_summary: Whether a submission can be verified as coming from one real,
         unique person despite agent mediation
       reviewed_at: '2026-12-15 07:26:51'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Identity-authenticity plus behavioural-volume-bounding shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -2425,7 +2425,7 @@
       claim_summary: Whether an equivalent assurance level can be reached without
         the default smartphone/biometric path
       reviewed_at: '2026-12-15 07:26:52'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Identity-verification-pathway shape; part of the #51/#79/#80
         cluster'
       reviewer_verdict: in
@@ -2484,7 +2484,7 @@
       claim_summary: Whether a business can verify who is actually behind a calling
         voice agent and what it's authorized to do
       reviewed_at: '2026-12-15 07:26:52'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Identity/authority verification gap shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -2543,7 +2543,7 @@
       claim_summary: Whether a third party can verify a deliverable's authorized provenance
         before relying on it
       reviewed_at: '2026-12-15 07:26:52'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Attested-provenance shape, similar to #12/#56; truncated
         body, moderate confidence'
       reviewer_verdict: in
@@ -2600,7 +2600,7 @@
       claim_summary: Whether the provider's agent genuinely holds the authority it's
         exercising inside the client's systems
       reviewed_at: '2026-12-15 07:26:52'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Delegation/authority-to-act shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -2695,7 +2695,7 @@
       claim_summary: Whether the same owner/agent can be consistently identified across
         platforms to enforce one shared cap
       reviewed_at: '2026-12-15 07:58:55'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: 'Reconsidered: the full text shows the actual blocker is
         regulatory reporting cadence (aggregate data arrives monthly/quarterly under
         EU rules), and the decision itself -- is this night within the cap -- is a
@@ -2712,7 +2712,7 @@
   review_notes: null
   review_status: needs_review
   reviewed_at: '2026-12-15 07:58:55'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: An owner's agent lets a flat on several platforms at once, under one citywide
     night cap
@@ -2732,7 +2732,7 @@
       claim_summary: Whether a grant from account holder to agent is traceable, revocable,
         and bounded
       reviewed_at: '2026-12-14 14:30:18'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Textbook grantor/grantee/attestor shape
       reviewer_verdict: in
       second_reviewed_at: null
@@ -2745,7 +2745,7 @@
   review_notes: null
   review_status: mapped
   reviewed_at: '2026-12-14 14:30:18'
-  reviewer: claude
+  reviewer: AI-assisted
   standards_gaps: []
   summary: Payment rail defers agentic deployment until authority traces to a principal
   taxonomy_terms: []
@@ -2795,7 +2795,7 @@
       claim_summary: Whether an agent's authorization limits resist an embedded instruction
         in a different language
       reviewed_at: '2026-12-15 07:26:53'
-      reviewer: claude
+      reviewer: AI-assisted
       reviewer_reasoning: Behaviour/enforcement axis -- a multilingual-instruction-injection
         vulnerability is generative-agent-specific
       reviewer_verdict: in
