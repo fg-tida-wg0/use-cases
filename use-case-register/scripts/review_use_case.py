@@ -250,7 +250,7 @@ def main():
     if args.list_flagged:
         rows = curation.claims_awaiting_second_look(conn)
         print(f"claims awaiting a second look ({len(rows)}):")
-        for issue_number, claim_label, verdict, reviewer in rows:
+        for issue_number, claim_label, verdict, reviewer, _url in rows:
             print(f"  #{issue_number}\t{claim_label!r}\tfirst read: {verdict} (by {reviewer or 'unknown'})")
 
     if args.list_unmapped or args.list_unreviewed or args.list_flagged:

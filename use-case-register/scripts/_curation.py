@@ -253,12 +253,12 @@ def rollup_scope(conn, use_case_id):
 
 
 def claims_awaiting_second_look(conn):
-    """(issue_number, claim_label, reviewer_verdict, reviewer) for every
-    claim whose first reviewer called 'out' or 'not_yet_actionable' but no
-    second reviewer has weighed in yet -- the queue a second reviewer
+    """(issue_number, claim_label, reviewer_verdict, reviewer, github_issue_url)
+    for every claim whose first reviewer called 'out' or 'not_yet_actionable'
+    but no second reviewer has weighed in yet -- the queue a second reviewer
     actually works from."""
     return conn.execute(
-        """SELECT uc.github_issue_number, c.claim_label, c.reviewer_verdict, c.reviewer
+        """SELECT uc.github_issue_number, c.claim_label, c.reviewer_verdict, c.reviewer, uc.github_issue_url
            FROM use_case_claims c JOIN use_cases uc ON uc.id = c.use_case_id
            WHERE c.reviewer_verdict IN ('out', 'not_yet_actionable')
              AND c.second_reviewer_verdict IS NULL
