@@ -1051,6 +1051,29 @@
       second_reviewer_reasoning: null
       second_reviewer_verdict: null
       settled_by_test: null
+    agent-attributed settlement:
+      auto_classified_at: null
+      auto_confidence: null
+      auto_matched_wg: null
+      auto_rationale: null
+      auto_verdict: null
+      claim_label: agent-attributed settlement
+      claim_summary: Which agent instance committed the charge, under which grant,
+        and whether the grant was still live, when the principal is not present to
+        answer
+      reviewed_at: '2026-12-30 13:42:09'
+      reviewer: chinthave657
+      reviewer_reasoning: 'Identity/authority axis: only the record can answer which
+        agent instance acted, under which grant, and whether the grant was still live
+        -- fits WG2. No entry in the register yet; kept as its own claim label rather
+        than merged into the settlement-evidence claim above. Submitter (giskard09)
+        and a third independent commenter (zambodotdev) both accepted this split on-issue.'
+      reviewer_verdict: in
+      second_reviewed_at: null
+      second_reviewer: null
+      second_reviewer_reasoning: null
+      second_reviewer_verdict: null
+      settled_by_test: structural-mechanism
     settlement evidence verifiability:
       auto_classified_at: null
       auto_confidence: null
@@ -1069,24 +1092,33 @@
         initiated the metered request. Nothing in the full text shows this gap is
         agent-specific rather than a gateway implementation choice.'
       reviewer_verdict: out
-      second_reviewed_at: null
-      second_reviewer: null
-      second_reviewer_reasoning: null
-      second_reviewer_verdict: null
+      second_reviewed_at: '2026-12-30 13:42:08'
+      second_reviewer: chinthave657
+      second_reviewer_reasoning: 'Independent second review requested by WG0 co-chairs:
+        agrees with the first read. A record of a metered charge recomputable by a
+        third party without trusting the gateway is a receipt/timestamping problem
+        (RFC 3161, IETF SCITT, the anchor types already discussed on-issue), the same
+        whether a person, a script or an agent sent the request. Submitter accepted
+        this reading on 20 December.'
+      second_reviewer_verdict: out
       settled_by_test: mechanism-gap
   priority: null
-  related_use_cases: []
+  related_use_cases:
+  - 71
+  - 92
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:58:54'
-  reviewer: claude
+  reviewed_at: '2026-12-30 13:42:09'
+  reviewer: chinthave657
   standards_gaps: []
   summary: No durable externally-verifiable record of what was metered in agent-to-agent
     settlement
   taxonomy_terms: []
   themes: []
-  working_group_roles: {}
-  working_groups: []
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '44':
   claims:
     command authorization in OT control:
@@ -2636,15 +2668,18 @@
       claim_label: Behaviour/Enforcement Mechanism
       claim_summary: The lock service must decide in real-time if a guest can be let
         in, based on cumulative data from multiple platforms and statutory conditions.
-      reviewed_at: null
-      reviewer: null
-      reviewer_reasoning: null
-      reviewer_verdict: null
+      reviewed_at: '2026-12-30 13:42:36'
+      reviewer: chinthave657
+      reviewer_reasoning: A deterministic rule-based system with the same authority
+        would fail the same way -- the submission itself says the relying party checks
+        the act, not the agent's reasoning. First read only; needs an independent
+        second reviewer before this can close.
+      reviewer_verdict: out
       second_reviewed_at: null
       second_reviewer: null
       second_reviewer_reasoning: null
       second_reviewer_verdict: null
-      settled_by_test: null
+      settled_by_test: substitution
     Cross-Border Trust and Discovery:
       auto_classified_at: '2026-12-15 06:59:52'
       auto_confidence: 0.7
@@ -2655,15 +2690,19 @@
       claim_label: Cross-Border Trust and Discovery
       claim_summary: The rule differs by city, requiring cross-border trust and discovery
         for consistent enforcement across multiple jurisdictions.
-      reviewed_at: null
-      reviewer: null
-      reviewer_reasoning: null
-      reviewer_verdict: null
+      reviewed_at: '2026-12-30 13:42:37'
+      reviewer: chinthave657
+      reviewer_reasoning: London and Paris are two examples of one kind of local rule;
+        no requirement in the submission asks how a relying party finds the authoritative
+        rule for a given flat. Not shown as its own claim unless the submitter adds
+        that requirement. First read only; needs an independent second reviewer before
+        this can close.
+      reviewer_verdict: out
       second_reviewed_at: null
       second_reviewer: null
       second_reviewer_reasoning: null
       second_reviewer_verdict: null
-      settled_by_test: null
+      settled_by_test: mechanism-gap
     Identity/Authority Mechanism:
       auto_classified_at: '2026-12-15 06:59:52'
       auto_confidence: 0.9
@@ -2676,15 +2715,19 @@
       claim_summary: The AI agent acts on behalf of the owner, managing bookings and
         instructing a lock service within legal limits. The authority is bounded by
         statutory exceptions.
-      reviewed_at: null
-      reviewer: null
-      reviewer_reasoning: null
-      reviewer_verdict: null
+      reviewed_at: '2026-12-30 13:42:34'
+      reviewer: chinthave657
+      reviewer_reasoning: The lock service receives an instruction from software and
+        must verify it comes from this owner, for this flat, with authority ending
+        when the owner's does -- the submission's own Residual gap text says nothing
+        in the instruction shows this today. Agent-specific identity/authority gap,
+        routed WG2, theme Delegation.
+      reviewer_verdict: in
       second_reviewed_at: null
       second_reviewer: null
       second_reviewer_reasoning: null
       second_reviewer_verdict: null
-      settled_by_test: null
+      settled_by_test: structural-mechanism
     cross-platform aggregate compliance identity:
       auto_classified_at: null
       auto_confidence: null
@@ -2702,24 +2745,32 @@
         plain deterministic counting check. A human host with a simple script hits
         the identical gap; nothing here needs an agent''s autonomy or generative judgment.'
       reviewer_verdict: out
-      second_reviewed_at: null
-      second_reviewer: null
-      second_reviewer_reasoning: null
-      second_reviewer_verdict: null
+      second_reviewed_at: '2026-12-30 13:42:34'
+      second_reviewer: chinthave657
+      second_reviewer_reasoning: 'Independent second review requested by WG0 co-chairs:
+        agrees with the first read. Counting nights let across platforms against one
+        cap is a data-sharing problem between platforms and the city, predating agents
+        (an owner listing the same flat by hand on three platforms has the same gap).
+        Regulation (EU) 2024/1028 already provides the registration-number mechanism
+        for the count; requirements 1, 3, 4 and 6 belong to this closed claim.'
+      second_reviewer_verdict: out
       settled_by_test: mechanism-gap
   priority: null
   related_use_cases: []
   review_notes: null
   review_status: needs_review
-  reviewed_at: '2026-12-15 07:58:55'
-  reviewer: claude
+  reviewed_at: '2026-12-30 13:42:37'
+  reviewer: chinthave657
   standards_gaps: []
   summary: An owner's agent lets a flat on several platforms at once, under one citywide
     night cap
   taxonomy_terms: []
-  themes: []
-  working_group_roles: {}
-  working_groups: []
+  themes:
+  - Delegation
+  working_group_roles:
+    wg2-ibea: primary
+  working_groups:
+  - wg2-ibea
 '9':
   claims:
     authority traceability to principal:
